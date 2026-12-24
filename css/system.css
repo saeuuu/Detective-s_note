@@ -190,3 +190,10 @@ main a.btn.pri,main button.pri,dialog button.pri{min-height:42px;padding-inline:
 .jump,.tl .jump,.lflt .jump,.lim .jump{width:auto;align-self:start;justify-self:start}
 .gl button,[role=tablist] button{min-height:42px!important;padding-inline:14px!important;font-size:14px!important}
 header nav a,header .hb,header #me button{min-height:36px;font-size:14px}}
+
+/* 상단 메뉴는 모든 화면에서 같은 높이. 명단 칩은 페이지 제목 옆으로 */
+#v-plan,#v-roster{position:relative}
+a.mine{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 var(--sp-4);border:1px solid var(--line-1);border-radius:999px;font-size:14px;line-height:1;color:#c9cce6;text-decoration:none;transition:border-color .2s,color .2s}
+a.mine:hover{border-color:var(--gold);color:var(--gold)}a.mine b{color:var(--gold);font-size:16px}a.mine[hidden]{display:none}
+@media(min-width:721px){a.mine{position:absolute;right:0;top:76px}}
+@media(max-width:720px){a.mine{margin:0 0 var(--sp-4)}}
