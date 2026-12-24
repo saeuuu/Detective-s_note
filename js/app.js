@@ -289,7 +289,7 @@ function home(){}
 const V={home,deck(){location.replace('#plan')},build,roster,plan,dex,guide,log,terms(){}};
 const GRP={roster:'grow',plan:'grow'},SUBS={grow:[]};
 function show(){const[h,sub]=location.hash.slice(1).split('/'),v=V[h]?h:'home';if(v=='guide'&&GP[sub])GS.sel=sub;for(const k in V)$('v-'+k).hidden=k!=v;document.querySelectorAll('nav a').forEach(a=>{const on=a.dataset.g?a.dataset.g.split(' ').includes(v):a.hash=='#'+v||a.hash=='#guide/'+GS.sel&&v=='guide';on?a.setAttribute('aria-current',a.dataset.g?'true':'page'):a.removeAttribute('aria-current')});$('sub').hidden=true;if(v=='plan'||v=='roster'){const h=$('v-'+v).querySelector('h1');let m=h.parentNode.querySelector(':scope>a.mine');if(!m){m=document.createElement('a');m.className='mine';h.after(m)}m.hidden=OUT||(v=='plan'&&none());m.href=v=='roster'?'#plan':'#roster';m.innerHTML=v=='roster'?'육성 계획으로 돌아가기':`내 명단 <b>${Object.keys(st.own).length}</b>명 · 수정`}{const sc=$('scan'),need=none()&&!OUT&&(v=='plan'||v=='deck');(need?$('need-'+v):$('scanhome')).append(sc);sc.classList.toggle('first',need);const hw=sc.querySelector('details.how');if(hw)hw.open=none()}if($('dlg').open)$('dlg').close();V[v]();scrollTo(0,0);dispatchEvent(new CustomEvent('nb:view',{detail:v}))}
-const go=()=>document.startViewTransition&&!matchMedia('(max-width:0px)').matches?document.startViewTransition(show):show();addEventListener('hashchange',go);const ro=new ResizeObserver(()=>{if(!$('v-build').hidden)thread(analyse(st.p))});ro.observe($('board'));show();
+const go=()=>show();addEventListener('hashchange',go);const ro=new ResizeObserver(()=>{if(!$('v-build').hidden)thread(analyse(st.p))});ro.observe($('board'));show();
 window.claude?.use?.('sample').then(s=>{if(s){sample=s;const v=location.hash.slice(1);if(v=='build')build();else if(v=='deck')decks()}}).catch(()=>{});
 // 다른 스크립트(스크린샷 인식)가 쓰는 창구
 window.NB={names:Object.keys(C),level:n=>st.own[n]||0,face,merge(o){let c=0;for(const n in o)if(C[n]){st.own[n]=Math.min(80,Math.max(1,o[n]|0||st.own[n]||1));c++}save();show();return c},count:()=>Object.keys(st.own).length,out:OUT};
@@ -306,7 +306,7 @@ dispatchEvent(new Event('nb:ready'));
  document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!P.hidden){open(false);f.focus()}});document.addEventListener('pointerdown',e=>{if(!P.hidden&&!e.target.closest('#fabp,#fab'))open(false)});
  const route=()=>{if(location.hash=='#guide/todo'){history.replaceState(null,'','#guide/hotel');dispatchEvent(new HashChangeEvent('hashchange'));open(true)}f.hidden=location.hash=='#terms'};addEventListener('hashchange',route);draw();route()})();
 }// ---- 탐정 초상: 메뉴를 옮길 때마다 여탐정과 남탐정이 번갈아 나옴(화면 안에서는 고정) ----
-(()=>{const RX=/img\/([ad])([01])\.webp(\?.*)?$/;['a1','d1'].forEach(f=>{new Image().src=`img/${f}.webp`});let g=0,busy=0;
+(()=>{const RX=/img\/([ad])([01])\.webp(\?.*)?$/;for(const n of['a1','d1','a0','d0'])new Image().src=`img/${n}.webp`;['a1','d1'].forEach(f=>{new Image().src=`img/${f}.webp`});let g=0,busy=0;
  const sync=()=>{if(busy)return;busy=1;document.querySelectorAll('img').forEach(i=>{const m=(i.getAttribute('src')||'').match(RX);if(m&&+m[2]!=g)i.setAttribute('src',`img/${m[1]}${g}.webp`)});busy=0};
  let v=location.hash.slice(1).split('/')[0];addEventListener('hashchange',()=>{const n=location.hash.slice(1).split('/')[0];if(n==v)return;v=n;g^=1;sync();setTimeout(sync,60)});
  new MutationObserver(()=>{if(g)sync()}).observe(document.body,{childList:true,subtree:true})})();

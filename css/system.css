@@ -423,3 +423,8 @@ button.pri:disabled{opacity:.45;cursor:default;filter:grayscale(.6)!important}
 #fabp .frst{all:unset;box-sizing:border-box;display:inline-block;margin-top:10px;font-size:12px!important;line-height:1.6;color:#8f93b8;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:0!important;padding:4px 0!important;border:0!important;background:none!important;border-radius:0!important;filter:none!important}
 #fabp .frst:hover,#fabp .frst:focus-visible{color:#d5d8ee}#fabp .frst[data-arm]{color:#ffb4a6}
 .mat.need .qn{white-space:nowrap;flex:none}.mat.need .mt>*{min-width:0}
+
+/* 메뉴 전환: 등장 효과는 한 겹만. 예전에는 화면 전환(가로), 기본 등장, 차례 등장이 겹쳐 두 번 뜨는 것처럼 보였음 */
+section:not([hidden])>*{animation:none}
+.enter>*{animation:rise .3s cubic-bezier(.2,.8,.2,1) both!important;animation-delay:0s!important}
+.enter :is(.ros>.r,.pool>.c,#decks .line,#decks .one,#dexl .c,.kpi>div,.grow li,.gl>button,.gp,.flt>*,.what>div,.sz,#slots>.slot){animation:none!important}
