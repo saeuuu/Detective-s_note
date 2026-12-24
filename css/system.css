@@ -241,3 +241,14 @@ dialog#ud{width:min(600px,calc(100vw - 32px));max-height:calc(100dvh - 48px);bor
 .lg li button,.ud .uo button{border-radius:0!important;box-shadow:none!important;font:inherit!important;min-height:44px!important;text-align:left!important;justify-content:space-between!important}
 .lg li button{border:0!important;background:none!important;padding:var(--sp-2)!important}.lg li button:hover,.lg li button:focus-visible{background:#3d3aa633!important}
 .ud .uo button{background:none!important;border:1px solid var(--line-1)!important;padding:var(--sp-2) var(--sp-3)!important}.ud .uo button:hover{border-color:var(--gold)!important}
+/* 업데이트 전문 모달 */
+dialog#ud{width:min(720px,calc(100vw - 32px))}
+.ud .ugift{color:var(--gold);font-size:var(--fs-sm)}
+.ud h3 small{font-weight:400;color:var(--dim,#a9acc9);margin-left:6px}
+.ud .ul{list-style:none;margin:var(--sp-1) 0 0;padding:0;display:grid}
+.ud .ul li{padding:var(--sp-3) var(--sp-3);border-top:1px solid var(--line-1);line-height:1.65;word-break:keep-all}
+.ud .ul li.on{background:#ecd9a014;box-shadow:inset 3px 0 var(--gold)}
+.ud .uc li{display:grid;gap:2px}.ud .uc li .ub{margin:0 0 4px}.ud .uc li strong{font:700 17px/1.4 var(--serif)}.ud .uc li em{font-style:normal;color:var(--gold);font-size:var(--fs-sm)}
+.ud .ulk{display:flex;flex-wrap:wrap;gap:var(--sp-3);margin-top:4px}
+.ud .ulk button{all:unset;cursor:pointer;font-size:13px;color:#c9cce6;text-decoration:underline;text-underline-offset:3px;min-height:0!important;padding:4px 0!important;border:0!important;background:none!important;border-radius:0!important;font-family:inherit!important}.ud .ulk button:hover,.ud .ulk button:focus-visible{color:var(--gold)}
+.ld h2 .lall{margin-left:auto;width:auto}
