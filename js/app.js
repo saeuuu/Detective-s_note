@@ -91,7 +91,7 @@ function savedUI(){$('saved').innerHTML=st.saved.length?`<h3 class="band">육성
 function build(){
  savedUI();
  const a=analyse(st.p);$('all').checked=st.all;$('undo').disabled=!hist.length;$('clear').disabled=!a.m.length;
- $('slots').innerHTML=st.p.map((n,i)=>n?`<div class="slot ${seen.includes(n)?'':'drop'}" data-i="${i}"><button class="c s${C[n].st}" draggable="true" data-rm="${n}" style="--e:${E[C[n].e]}" aria-label="${n} 빼기">${inner(n)}<small>${has(n)?'Lv.'+st.own[n]:'미보유'} · 눌러서 빼기</small></button></div>`:`<div class="slot e" data-i="${i}"><span>${i+1}번 자리</span></div>`).join('');
+ $('slots').innerHTML=st.p.map((n,i)=>n?`<div class="slot ${seen.includes(n)?'':'drop'}" data-i="${i}"><button class="c s${C[n].st}" draggable="true" data-rm="${n}" style="--e:${E[C[n].e]}" aria-label="${i+1}번 자리 ${n}, 눌러서 바꾸기">${inner(n)}<small>${has(n)?'Lv.'+st.own[n]:'미보유'} · 눌러서 바꾸기</small></button></div>`:`<div class="slot e" data-i="${i}"><div class="c gh" aria-hidden="true"><i class="p"></i><strong>&nbsp;</strong><small>&nbsp;</small><small>&nbsp;</small></div><button type="button" class="c add" aria-label="${i+1}번 자리에 캐릭터 올리기"><b>?</b><span>${i+1}번 자리</span><small>눌러서 고르기</small></button></div>`).join('');
  seen=a.m;const ord={d:0,b:1,s:2,h:3};$('pool').innerHTML=Object.keys(C).filter(n=>st.all||has(n)||st.p.includes(n)).sort((x,y)=>ord[C[x].k]-ord[C[y].k]).map(n=>`<button class="c s${C[n].st} ${has(n)?'':'miss'}" draggable="true" data-n="${n}" aria-pressed="${st.p.includes(n)}" style="--e:${E[C[n].e]}">${inner(n,face)}</button>`).join('');
  const w0=a.R.find(x=>x.t=='wait');$('bsay').textContent=msg||(a.left?!a.m.length?'빈 판이군. 메인 딜러부터 골라.':w0?{'메인 딜러':'때릴 사람이 없으면 시작도 못 해. 딜러부터.',격파:'그로기를 채울 격파가 비었어.',서포터:'딜러 혼자 고생하겠군. 서포터를 붙여.','생존과 충전':'이대로면 오래 못 버텨. 생존 한 명.'}[w0.name]:'한 자리 남았군. 누굴 믿어 볼 거지?':WHY[grade(a.m).g]);
  const gr=grade(a.m),up=gr&&gr.g!='S'?better(a.m,gr.g):null,key=gr?[...a.m].sort()+gr.g:'',hit=gr&&key!=sealed;sealed=key;
@@ -264,8 +264,10 @@ async function ask(btn,out,m){btn.disabled=true;out.textContent='답변을 불�
  try{const r=await sample(q,{onText:({text})=>out.textContent=text});out.textContent=r.text}catch(e){out.textContent=e?.code=='rate_limited'?'요청이 많습니다. 잠시 뒤 다시 눌러 주세요.':'답변을 불러오지 못했습니다. 다시 눌러 주세요.'}btn.disabled=false}
 // ---- 이벤트 ----
 $('decks').onclick=e=>{const u=e.target.dataset;if(u.use){hist.push([...st.p]);st.p=u.use.split(',');save();location.hash='build'}if(u.ai)ask(e.target,e.target.closest('article').querySelector('.ai'),u.ai.split(','))};
-$('pool').onclick=e=>{const b=e.target.closest('[data-n]');if(b)put(b.dataset.n)};
-$('slots').onclick=e=>{const b=e.target.closest('[data-rm]');if(b)put(b.dataset.rm)};
+let PK=null;const openPk=i=>{PK=i;$('pkt').textContent=`${i+1}번 자리에 올릴 캐릭터`;$('pkrm').hidden=!st.p[i];build();if(!$('pk').open)$('pk').showModal()};
+$('pool').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;const i=PK;PK=null;$('pk').close();put(b.dataset.n,i??undefined)};
+$('slots').onclick=e=>{const s=e.target.closest('.slot');if(s)openPk(+s.dataset.i)};
+$('pkx').onclick=()=>{PK=null;$('pk').close()};$('pkrm').onclick=()=>{const n=st.p[PK];PK=null;$('pk').close();if(n)put(n)};$('pk').addEventListener('click',e=>{if(e.target==$('pk')){PK=null;$('pk').close()}});
 $('sim').onclick=e=>{const w=e.target.dataset;if(w.in)return setP(st.p.map(n=>n==w.out?w.in:n));const n=w.fix;if(!n)return;const p=[...st.p];let i=p.indexOf(null);if(i<0){const k=C[n].k,g=k2=>p.filter(x=>C[x].k==k2);const dup=['h','d','b','s'].find(x=>x!=k&&g(x).length>1);i=g(k).length?p.indexOf(g(k)[0]):dup?p.indexOf(g(dup).at(-1)):-1}if(i<0)return say('누굴 뺄지부터 정해.');p[i]=n;setP(p)};
 document.addEventListener('dragstart',e=>{const n=e.target.dataset?.n||e.target.dataset?.rm;if(n)e.dataTransfer.setData('text/plain',n)});
 for(const t of['dragover','dragleave','drop'])$('slots').addEventListener(t,e=>{const s=e.target.closest('.slot');if(!s)return;e.preventDefault();s.classList.toggle('over',t=='dragover');if(t=='drop'){const n=e.dataTransfer.getData('text/plain');if(C[n])put(n,+s.dataset.i)}});
