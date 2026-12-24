@@ -42,6 +42,19 @@ const nav=document.querySelector('nav'),shut=()=>{nav.classList.add('shut');docu
 nav.addEventListener('click',e=>{if(e.target.closest('a'))shut()});nav.addEventListener('keydown',e=>{if(e.key=='Escape')shut()});
 nav.addEventListener('pointerleave',()=>nav.classList.remove('shut'));nav.addEventListener('pointerover',e=>{if(e.target.closest('.top'))nav.classList.remove('shut')});
 
+// 슬라이더: 채워진 만큼 선이 금빛으로 바뀐다
+const fillR=r=>r.style.setProperty('--v',((r.value-r.min)/(r.max-r.min)*100).toFixed(1)+'%');let rq;
+const allR=()=>{cancelAnimationFrame(rq);rq=requestAnimationFrame(()=>$$('main input[type=range]').forEach(fillR))};
+addEventListener('input',e=>{if(e.target.type=='range')fillR(e.target)});new MutationObserver(allR).observe(document.querySelector('main'),{childList:true,subtree:true});allR();
+
+// 첫 화면 제목: 글자 단위로 나눠 차례로 맺히게 한다
+const h1=document.querySelector('.hero h1');if(h1&&!calm.matches){let i=0;h1.setAttribute('aria-label',h1.textContent);[...h1.childNodes].forEach(n=>{if(n.nodeType!=3)return;const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(w=>{if(!w.trim()){f.append(w);return}const s=document.createElement('span');s.style.whiteSpace='nowrap';s.setAttribute('aria-hidden','true');[...w].forEach(c=>{const b=document.createElement('span');b.className='ch';b.textContent=c;b.style.setProperty('--i',i++);s.append(b)});f.append(s)});n.replaceWith(f)})}
+
+// 도감: 누른 초상이 상세 창의 그림으로 이어진다
+document.getElementById('dexl')?.addEventListener('click',e=>{const c=e.target.closest('[data-d]'),im=c?.querySelector('img');if(!im||calm.matches||!document.startViewTransition)return;if(c._vt){c._vt=0;return}
+ e.stopImmediatePropagation();im.style.viewTransitionName='portrait';const t=document.startViewTransition(()=>{im.style.viewTransitionName='';c._vt=1;c.click();const d=document.querySelector('#dlg img.p');if(d)d.style.viewTransitionName='portrait'});
+ t.finished.finally(()=>{const d=document.querySelector('#dlg img.p');if(d)d.style.viewTransitionName=''})},true);
+
 // 알림
 let tt;window.toast=m=>{const t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)};
 })();

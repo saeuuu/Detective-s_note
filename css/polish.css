@@ -1,0 +1,92 @@
+/* 미장: 최신 CSS로 넣은 세부 인터랙션. 지원하지 않는 브라우저에서는 조용히 빠진다. */
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{--spring:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1);--out:cubic-bezier(.2,.8,.2,1);interpolate-size:allow-keywords}
+h1,h2,h3{text-wrap:balance}p,li,dd{text-wrap:pretty}
+::selection{background:#ecd9a0;color:#14141f}
+html{scrollbar-color:#6b6f95 #0b0c16}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* 체크박스: 금빛 표식이 튕기며 찍힌다 */
+input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:0;border:1px solid #8f93b8;background:#0b0c16;display:inline-grid;place-content:center;cursor:pointer;transition:border-color .2s,box-shadow .2s,background-color .2s}
+input[type=checkbox]:before{content:'';width:13px;height:13px;background:var(--gold);clip-path:polygon(14% 44%,0 65%,45% 100%,100% 16%,80% 0,40% 62%);scale:0;transition:scale .35s var(--spring)}
+input[type=checkbox]:checked{border-color:var(--gold);box-shadow:0 0 12px #ecd9a040;background:#1c1a24}
+input[type=checkbox]:checked:before{scale:1}
+.paper input[type=checkbox]{background:#f3efe2;border-color:#2b2a55}.paper input[type=checkbox]:before{background:#2b2a55}
+
+/* 슬라이더: 채워지는 금빛 선과 마름모 손잡이 */
+main input[type=range]{appearance:none;-webkit-appearance:none;background:none;height:30px;--c:var(--e,var(--gold))}
+main input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,var(--c) var(--v,50%),#2c2f47 0)}
+main input[type=range]::-moz-range-track{height:4px;background:#2c2f47}main input[type=range]::-moz-range-progress{height:4px;background:var(--c)}
+main input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;background:var(--iv);rotate:45deg;box-shadow:0 0 0 3px #0b0c16,0 0 0 4px var(--c);transition:scale .3s var(--spring),box-shadow .2s}
+main input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:0;background:var(--iv);rotate:45deg;box-shadow:0 0 0 3px #0b0c16,0 0 0 4px var(--c)}
+main input[type=range]:active::-webkit-slider-thumb,main input[type=range]:focus-visible::-webkit-slider-thumb{scale:1.3;box-shadow:0 0 0 3px #0b0c16,0 0 0 4px var(--c),0 0 16px var(--c)}
+
+/* 접는 영역: 높이가 부드럽게 열린다 */
+details::details-content{block-size:0;overflow:clip;transition:block-size .4s var(--out),content-visibility .4s allow-discrete}
+details[open]::details-content{block-size:auto}
+details>summary{transition:color .2s}
+
+/* 창과 알림: 들어올 때와 나갈 때 모두 움직인다 */
+dialog{opacity:0;translate:0 22px;scale:.96;transition:opacity .22s,translate .34s var(--out),scale .34s var(--out),overlay .34s allow-discrete,display .34s allow-discrete}
+dialog[open]{opacity:1;translate:0 0;scale:1;animation:none}
+@starting-style{dialog[open]{opacity:0;translate:0 22px;scale:.96}}
+dialog::backdrop{background:#05060d00;backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);animation:none;transition:background-color .34s,backdrop-filter .34s,overlay .34s allow-discrete,display .34s allow-discrete}
+dialog[open]::backdrop{background:#05060dcc;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+@starting-style{dialog[open]::backdrop{background:#05060d00;backdrop-filter:blur(0)}}
+
+/* 선택된 항목: 테두리를 따라 빛이 돈다 */
+.pl li.on,.pteam button[aria-checked=true]:not(.c),.bk>div.on{border-color:#0000;background:linear-gradient(#12131cf7,#0d0e17f7) padding-box,conic-gradient(from var(--ang),#ecd9a0,#5753d6 22%,#ecd9a01a 45%,#ecd9a01a 55%,#8f8be8 78%,#ecd9a0) border-box}
+.bar i{position:relative;overflow:hidden}
+.sz{overflow:hidden}
+
+@keyframes turn{to{--ang:360deg}}
+@keyframes foil{to{background-position:-200% 0}}
+@keyframes scanl{from{top:4%}to{top:96%}}
+@keyframes reveal{from{opacity:0;translate:0 30px;scale:.97}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes letter{from{opacity:0;filter:blur(10px);translate:0 .4em}}
+@keyframes pulse{50%{scale:1.5;opacity:.4}}
+
+@media(prefers-reduced-motion:no-preference){
+.pl li.on,.pteam button[aria-checked=true]:not(.c),.bk>div.on{animation:turn 7s linear infinite}
+/* 영문 머리글: 금박이 흐른다 */
+.cap{background-image:linear-gradient(100deg,#b98a3c 0 38%,#fff6d0 50%,#b98a3c 62% 100%);background-size:200% 100%;animation:foil 7s linear infinite}
+.paper .cap{background-image:linear-gradient(100deg,#5a3d0c 0 38%,#b98a3c 50%,#5a3d0c 62% 100%)}
+/* 첫 화면 제목: 글자가 안개에서 맺힌다 */
+.hero h1 .ch{display:inline-block;animation:letter .9s var(--out) both;animation-delay:calc(.25s + var(--i)*45ms)}
+.hero .in>div>h1{animation:none}
+/* 버튼: 누르면 튕기고, 아이보리 버튼은 빛이 스친다 */
+button:not(.c),a.btn{transition:transform .35s var(--spring),filter .2s}
+button:not(.c):not(:disabled):active,a.btn:active{transform:scale(.95);transition-duration:.08s}
+.pri:not(.c),a.btn.pri{position:relative}
+.pri:not(.c):after,a.btn.pri:after{content:'';position:absolute;inset:0 -26px;pointer-events:none;background:linear-gradient(105deg,#0000 42%,#fffc 50%,#0000 58%) 160% 0/260% 100% no-repeat;transition:background-position 0s}
+.pri:not(.c):hover:after,a.btn.pri:hover:after{background-position:-60% 0;transition:background-position .8s var(--out)}
+/* 5성 카드: 기울이면 무지갯빛 박이 돈다 */
+.c.s5:has(>img.p).tilt:before{opacity:1;mix-blend-mode:screen;background:radial-gradient(240px circle at calc(var(--mx,50)*1%) calc(var(--my,50)*1%),#fff4,#0000 58%),linear-gradient(calc(115deg + var(--rx,0)*5deg),#0000 18%,#ff8ad82e 34%,#8ad8ff3d 46%,#fff3a830 58%,#0000 74%) calc(var(--mx,50)*1%) calc(var(--my,50)*1%)/220% 220%}
+.c:has(>img.p).tilt{transition:transform .08s linear,box-shadow .3s}
+.c:has(>img.p){transition:transform .6s var(--spring),box-shadow .3s}
+.c strong{transition:letter-spacing .3s var(--out),color .2s}.c.tilt strong{letter-spacing:.08em;color:#fff}
+/* 진행 막대와 읽는 중 표시 */
+.bar i:after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,#0000 30%,#fff9 50%,#0000 70%) 0 0/200% 100%;animation:foil 3.2s linear infinite}
+.sz.busy:after{content:'';position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,#0000,var(--gold),#0000);box-shadow:0 0 16px 2px #ecd9a080;animation:scanl 1.3s ease-in-out infinite alternate}
+.si{transition:scale .4s var(--spring),box-shadow .3s}.sz:hover .si,.sz.over .si{scale:1.12;box-shadow:0 0 0 5px #0b0c16,0 0 0 6px var(--gold),inset 0 0 16px #6a5a2a}
+.sz:hover .si:before{animation:pulse 1.2s ease-in-out infinite}
+/* 메뉴: 펼침 목록이 차례로 내려온다 */
+.mn:hover .dd a,.mn:focus-within .dd a{animation:rise .4s var(--out) both}
+.dd a:nth-child(2){animation-delay:40ms!important}.dd a:nth-child(3){animation-delay:80ms!important}.dd a:nth-child(4){animation-delay:120ms!important}.dd a:nth-child(5){animation-delay:160ms!important}.dd a:nth-child(6){animation-delay:200ms!important}
+nav a.top{transition:color .2s,background-color .25s,box-shadow .25s,transform .35s var(--spring)}nav a.top:active{transform:scale(.95)}
+.sub a:after{content:'';position:absolute;left:14px;right:14px;bottom:0;height:2px;background:linear-gradient(90deg,#0000,var(--gold) 20% 80%,#0000);scale:0 1;transition:scale .35s var(--out)}
+.sub a:hover:after,.sub a[aria-current]:after{scale:1 1}
+/* 공략 목록, 탭 */
+.gl>button{transition:translate .35s var(--spring),box-shadow .25s,border-color .25s}
+.tag,.gd,.st{transition:scale .35s var(--spring)}li:hover>.tag,.line:hover .gd{scale:1.08}
+.seal:not(.wait){transition:rotate .5s var(--spring),scale .5s var(--spring)}.head:hover .seal:not(.wait),.dh:hover .seal{rotate:-4deg;scale:1.05}
+.talk img{transition:scale .5s var(--spring)}.talk:hover img{scale:1.07}
+#toast{transition:opacity .25s,translate .45s var(--spring)}
+}
+/* 스크롤에 맞춰 움직이는 것들 */
+@supports (animation-timeline:scroll()){@media(prefers-reduced-motion:no-preference){
+header:after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:2px;transform-origin:left;background:linear-gradient(90deg,#8f8be8,var(--gold));animation:grow linear both;animation-timeline:scroll(root)}
+.ros>.r,#dexl .c,#decks .line,.pl li,.sv li,.tip li,.what>div{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+.show .four{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+}}
