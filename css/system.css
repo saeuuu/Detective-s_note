@@ -502,3 +502,55 @@ main{padding-block:var(--sp-6) var(--sp-8)}
 .pd .pip.l0 b:nth-child(1){background:#2e7d5b}.pd .pip.l1 b:nth-child(-n+2){background:#a8782a}.pd .pip.l2 b{background:#b5432f}
 .pd.idle p,.pd.idle em{color:#6c6d80}
 @media(max-width:520px){.pd{grid-template-columns:1fr}}
+
+/* ===== 파티 시뮬레이터: 수사 보드 =====
+   큰 종이(보드) 위에 자리 네 개. 캐릭터를 사진처럼 올리고, 네 자리가 차면 등급 도장이 찍힌다.
+   넓은 화면: 왼쪽 캐릭터 고르기 / 오른쪽 보드와 그 아래 분석지.  좁은 화면: 보드 → 고르기 → 분석지 */
+.sim{display:grid;grid-template-columns:minmax(280px,340px) minmax(0,1fr);grid-template-areas:"tray top" "tray an";gap:var(--sp-5) var(--sp-6);align-items:start}
+.sim>.dtop{grid-area:top}.sim>.tray{grid-area:tray;position:sticky;top:96px;min-width:0}.sim>#an{grid-area:an}
+.tray .band{margin-top:0}.tray .row{margin:0 0 var(--sp-3)}.tray .pool{margin-top:0}
+.dtop{position:relative;padding:var(--sp-6)}
+.dtop .head{min-height:148px;gap:var(--sp-5)}.dtop .head h2{font-size:32px;margin:0 0 var(--sp-2)}.dtop .head p{margin:0 0 var(--sp-1)}
+.dtop .row{margin:var(--sp-3) 0 0}
+.dtop .seal{width:148px;height:148px}.dtop .seal b{font-size:64px}.dtop .seal span{font-size:16px}
+.dtop .board{border:0;border-radius:0;background:none;box-shadow:none;padding:var(--sp-5) 0 0;margin-top:var(--sp-4);border-top:2px solid #2a2c44}
+.dtop .board:before,.dtop .board:after{display:none}
+.dtop .four{gap:var(--sp-5)}
+.dtop .board>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+/* 사진처럼 올라간 캐릭터 */
+.dtop .slot .c{background:#f6f3ea;border:0;border-radius:1px;padding:var(--sp-2) var(--sp-2) var(--sp-3);color:#1c1d2e;box-shadow:0 1px 0 #fff inset,0 10px 18px #0006,0 2px 4px #0005;overflow:visible}
+.dtop .slot .c img.p{margin-bottom:var(--sp-2);border-top:4px solid var(--e)}
+.dtop .slot .c strong{color:#1c1d2e}.dtop .slot .c small{color:#4a4c63}
+.dtop .slot .c .st{top:12px;left:12px}
+.dtop .slot:nth-child(1) .c{rotate:-2deg}.dtop .slot:nth-child(2) .c{rotate:1.4deg}.dtop .slot:nth-child(3) .c{rotate:-1deg}.dtop .slot:nth-child(4) .c{rotate:2deg}
+.dtop .slot button.c:hover{transform:translateY(-4px);box-shadow:0 1px 0 #fff inset,0 16px 26px #0007,0 2px 4px #0005}
+/* 빈자리: 사진 붙일 자리 표시 */
+.dtop .slot.e{border:2px dashed #7d7f95;border-radius:1px;background:#0000000d;color:#4a4c63;align-content:center;justify-items:center;gap:var(--sp-3);font:700 15px/1.3 var(--serif)}
+.dtop .slot.e:before{content:'?';width:64px;height:64px;border:2px dashed #7d7f95;box-shadow:none;background:none;color:#6c6d80;font:700 32px/1 var(--serif)}
+.dtop .slot.over{background:#2a2c4426;border-color:#2a2c44}.dtop .slot.over:before{border-color:#2a2c44;color:#2a2c44}
+/* 올려놓는 순간: 위에서 탁 붙는다 */
+.dtop .slot.drop .c{animation:pinup .42s cubic-bezier(.2,.9,.25,1.15) both}
+@keyframes pinup{0%{opacity:0;scale:1.35;translate:0 -36px;filter:blur(2px)}55%{opacity:1;scale:.97;translate:0 2px;filter:none}75%{scale:1.02}100%{scale:1;translate:0 0}}
+/* 등급 도장: 네 자리가 차면 위에서 내리찍는다 */
+.dtop .seal.hit{animation:stamp .56s .3s cubic-bezier(.6,0,.9,.35) both}
+@keyframes stamp{0%{transform:rotate(16deg) scale(3.4);opacity:0}45%{opacity:1}62%{transform:rotate(-13deg) scale(.88)}78%{transform:rotate(-10deg) scale(1.07)}100%{transform:rotate(-11deg) scale(1)}}
+.dtop .seal:not(.wait){position:relative}
+.dtop .seal.hit:after{content:'';position:absolute;inset:-6px;border-radius:50%;border:3px solid var(--k);opacity:0;animation:ring .6s .62s ease-out both;pointer-events:none}
+@keyframes ring{0%{opacity:.7;transform:scale(.9)}100%{opacity:0;transform:scale(1.9)}}
+.dtop.hit{animation:slam .36s .62s both}
+@keyframes slam{0%{transform:translate(0,0)}18%{transform:translate(-5px,6px) rotate(-.4deg)}40%{transform:translate(4px,-3px) rotate(.3deg)}62%{transform:translate(-2px,2px)}100%{transform:none}}
+/* 분석지: 넓을 때는 난이도와 역할 구성을 두 단으로 */
+.sim>#an{padding:var(--sp-6)}
+@media(max-width:900px){
+ .sim{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "tray" "an";gap:var(--sp-5)}
+ .sim>.tray{position:static}
+ .dtop,.sim>#an{padding:var(--sp-5) var(--sp-4)}
+ .dtop .head{min-height:112px}.dtop .head h2{font-size:24px}
+ .dtop .seal{width:108px;height:108px}.dtop .seal b{font-size:44px}.dtop .seal span{font-size:14px}
+ .dtop .four{gap:var(--sp-4)}
+}
+#v-build{overflow-x:clip}
+.dtop .four{grid-auto-rows:1fr}
+#dhead{min-height:208px}.dhint{display:flex;align-items:center;min-height:42px;margin:var(--sp-3) 0 0;color:#4a4c63;font-size:14px}
+@media(max-width:900px){#dhead{min-height:184px}}
+.sim{align-content:start}
