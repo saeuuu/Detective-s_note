@@ -420,3 +420,5 @@ button.pri:disabled{opacity:.45;cursor:default;filter:grayscale(.6)!important}
 #fabp label span{justify-self:start;text-decoration:none!important;background:linear-gradient(#b9bcd6,#b9bcd6) no-repeat 0 54%/0 1.5px;transition:background-size .38s cubic-bezier(.4,0,.2,1),color .3s ease;-webkit-box-decoration-break:clone;box-decoration-break:clone;display:inline}
 #fabp input:checked+span{background-size:100% 1.5px;text-decoration:none!important}
 #fabp input:after{transition:opacity .15s,scale .2s cubic-bezier(.3,1.6,.5,1);scale:.4}#fabp input:checked:after{scale:1}
+#fabp .frst{all:unset;box-sizing:border-box;display:inline-block;margin-top:10px;font-size:12px!important;line-height:1.6;color:#8f93b8;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:0!important;padding:4px 0!important;border:0!important;background:none!important;border-radius:0!important;filter:none!important}
+#fabp .frst:hover,#fabp .frst:focus-visible{color:#d5d8ee}#fabp .frst[data-arm]{color:#ffb4a6}
