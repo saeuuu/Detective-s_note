@@ -428,3 +428,6 @@ button.pri:disabled{opacity:.45;cursor:default;filter:grayscale(.6)!important}
 section:not([hidden])>*{animation:none}
 .enter>*{animation:rise .3s cubic-bezier(.2,.8,.2,1) both!important;animation-delay:0s!important}
 .enter :is(.ros>.r,.pool>.c,#decks .line,#decks .one,#dexl .c,.kpi>div,.grow li,.gl>button,.gp,.flt>*,.what>div,.sz,#slots>.slot){animation:none!important}
+
+/* 파티 시뮬레이터: 빈자리와 채운 자리의 높이를 같게 해서 캐릭터를 넣고 뺄 때 아래 내용이 밀리지 않게 */
+#slots .slot{min-height:291px}

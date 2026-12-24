@@ -314,3 +314,5 @@ dispatchEvent(new Event('nb:ready'));
 (()=>{const F=HTMLElement.prototype.focus;HTMLElement.prototype.focus=function(o){return F.call(this,{preventScroll:true,...(o||{})})};
  const hold=e=>{const t=e.target.closest?.('main button,main [role=radio],main input,main select,main summary');if(!t||t.closest('#ljump'))return;const y=scrollY,h=location.hash,fix=()=>{if(location.hash==h&&Math.abs(scrollY-y)>1)scrollTo({top:y,behavior:'instant'})};requestAnimationFrame(fix);setTimeout(fix,60);setTimeout(fix,200)};
  document.addEventListener('click',hold,true);document.addEventListener('change',hold,true)})();
+// ---- 파티 시뮬레이터: 분석 칸 길이가 줄어도 페이지 길이는 줄이지 않는다(아래쪽에서 누를 때 화면이 끌려 올라가지 않게) ----
+(()=>{const t=document.querySelector('#v-build .two');if(!t||!window.ResizeObserver)return;let m=0;new ResizeObserver(()=>{const h=t.offsetHeight;if(h>m){m=h;t.style.minHeight=m+'px'}}).observe(t);addEventListener('hashchange',()=>{m=0;t.style.minHeight=''})})();
