@@ -565,7 +565,7 @@ main{padding-block:var(--sp-6) var(--sp-8)}
 .dtop .slot.e{border:0;background:none;padding:0;display:grid}
 .dtop .slot.e:before{display:none}
 .dtop .slot.e>*{grid-area:1/1}
-.dtop .c.gh{visibility:hidden;padding:var(--sp-2) var(--sp-2) var(--sp-3);border:0}
+.dtop .c.gh{visibility:hidden}
 .dtop .c.gh i.p{display:block;width:100%;aspect-ratio:3/4;margin-bottom:var(--sp-2);border-top:4px solid #0000}
 .dtop .slot .c.add{rotate:0deg!important;background:#0000000d;border:2px dashed #7d7f95;box-shadow:none;color:#4a4c63;justify-content:center;gap:var(--sp-2);cursor:pointer;width:100%;height:100%;padding:var(--sp-4)}
 .dtop .slot .c.add b{display:grid;place-items:center;width:72px;height:72px;border:2px dashed #7d7f95;border-radius:50%;font:700 34px/1 var(--serif);color:#6c6d80}
@@ -685,3 +685,26 @@ dialog#pk{width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 48px);pad
 #dsave .dnote{margin:0;text-align:center;color:#3b3d55;font-size:15px;line-height:1.6;min-height:56px;display:grid;place-items:center}
 @media(max-width:720px){.dtop .head{min-height:196px;align-items:flex-start}.dtop .head h2{font-size:26px}.dtop .head .dsub{font-size:15px;margin-bottom:var(--sp-3)}.rs li{font-size:14px;padding:var(--sp-1) var(--sp-2)}#dsave button{min-height:48px;font-size:16px}}
 .dtop .head{padding-bottom:var(--sp-4)}
+.dtop .c.gh{rotate:0deg!important;animation:none!important;box-shadow:none!important}
+.dtop .slot .c.gh{font-size:16px;line-height:1.6}
+
+/* ==========================================================================
+   컴포넌트: 단서 보드 (.cb)
+   수사 기록지처럼 보이는 종이 컨테이너. 한 장으로 이어지고, 안의 구획은 선으로만 나눈다.
+   구조  .cb            종이 한 장 (질감, 이중 액자선, 그림자). 안쪽 여백 32 / 모바일 16
+         .cb-head       제목 + 설명 + 상태 칩, 오른쪽에 인장(.seal)
+         .cb-pins       핀으로 꽂은 사진 카드 줄 (자리 네 개, 붉은 실)
+         .cb-tools      보조 버튼 줄 (위 선 1px)
+         .cb-body       본문 구획. 소제목은 .ph, 강조 띠는 .up2
+         .cb-foot       맨 아래 전체 폭 주 버튼 한 개 (위 선 1px)
+   토큰  --cb-paper 종이 바탕, --cb-ink 글자, --cb-line 구획선, --cb-tex 종이 질감
+   규칙  어두운 화면 위에 한 화면당 한 장만. 구획 사이 간격 24, 구획선은 --cb-line.
+         종이 위 글자는 --cb-ink 계열만 쓰고, 색 띠는 등급 제안처럼 행동을 권할 때만.
+   ========================================================================== */
+:root{--cb-paper:linear-gradient(160deg,#e6e5e9,#c9c8d0);--cb-ink:#1c1d2e;--cb-line:#9a9bab;
+ --cb-tex:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='f' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.9 .35' numOctaves='3' seed='8' stitchTiles='stitch' result='n'/><feColorMatrix in='n' values='0 0 0 0 .16 0 0 0 0 .15 0 0 0 0 .2 0 0 0 -.55 .33' result='g'/><feTurbulence type='fractalNoise' baseFrequency='.012 .02' numOctaves='2' seed='21' stitchTiles='stitch' result='b'/><feColorMatrix in='b' values='0 0 0 0 .3 0 0 0 0 .27 0 0 0 0 .2 0 0 0 -.7 .38' result='s'/><feMerge><feMergeNode in='s'/><feMergeNode in='g'/></feMerge></filter><rect width='320' height='320' filter='url(%23f)'/></svg>")}
+.cb{position:relative;color:var(--cb-ink);background:var(--cb-tex) 0 0/320px 320px,radial-gradient(120% 90% at 50% 40%,#0000 55%,#3b34281f 100%),var(--cb-paper)!important}
+.cb .cb-tools,.cb .cb-foot{border-top-color:var(--cb-line)}
+/* 같은 종이를 쓰는 문서 면(이용약관)도 질감을 공유한다 */
+.paper:not(.cb){background:var(--cb-tex) 0 0/320px 320px,linear-gradient(160deg,#e4e4ea,#c6c6ce)}
+@media(max-width:720px){.dtop .head .dsub{min-height:72px}}
