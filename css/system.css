@@ -434,3 +434,5 @@ section:not([hidden])>*{animation:none}
 
 /* 슬롯끼리 캐릭터가 겹친 예전 저장분 경고 */
 .pduo.warn{padding:var(--sp-3) var(--sp-4);border-left:3px solid #e0705c;background:#e0705c14}.pduo.warn b{color:#f0a090}
+.psl em.ov{margin-left:6px;padding:1px 6px;border:1px solid #e0705c;color:#f0a090;font:700 11px/1.5 var(--sans,inherit);font-style:normal;white-space:nowrap}
+.psl em.ov{border:1px solid #e0705c!important;border-radius:2px;display:inline-block;line-height:1.4!important}
