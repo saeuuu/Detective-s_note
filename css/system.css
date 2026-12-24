@@ -416,3 +416,7 @@ button.pri:disabled{opacity:.45;cursor:default;filter:grayscale(.6)!important}
 #fabp input:after{position:absolute;left:5px;top:6px;translate:none}
 #fabp label{min-height:48px}
 #fabp{max-height:min(640px,calc(100dvh - 116px))}
+/* 할 일: 체크하면 가운데 선이 왼쪽에서 오른쪽으로 그어진다 */
+#fabp label span{justify-self:start;text-decoration:none!important;background:linear-gradient(#b9bcd6,#b9bcd6) no-repeat 0 54%/0 1.5px;transition:background-size .38s cubic-bezier(.4,0,.2,1),color .3s ease;-webkit-box-decoration-break:clone;box-decoration-break:clone;display:inline}
+#fabp input:checked+span{background-size:100% 1.5px;text-decoration:none!important}
+#fabp input:after{transition:opacity .15s,scale .2s cubic-bezier(.3,1.6,.5,1);scale:.4}#fabp input:checked:after{scale:1}

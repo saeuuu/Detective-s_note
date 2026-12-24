@@ -21,8 +21,8 @@ if(!calm.matches&&'IntersectionObserver' in window){const io=new IntersectionObs
  $$('.show .in>h2,.show .in>p,.show .four,.what>div').forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--n',i%4);io.observe(el)})}
 
 // 탐정 대사: 한 글자씩
-const typing=new WeakMap();
-const type=p=>{const full=p.textContent;if(calm.matches||!full||typing.get(p)===full)return;typing.set(p,full);p.setAttribute('aria-label',full);p.classList.add('typing');let i=0;
+const typing=new WeakMap(),typed=new WeakMap();
+const type=p=>{const full=p.textContent;if(calm.matches||!full||typing.get(p)===full||typed.get(p)===full)return;typing.set(p,full);typed.set(p,full);p.setAttribute('aria-label',full);p.classList.add('typing');let i=0;
  const tick=()=>{if(typing.get(p)!==full)return;i+=2;p.textContent=full.slice(0,i);mo.takeRecords();if(i<full.length)setTimeout(tick,22);else{p.classList.remove('typing');typing.delete(p)}};tick()};
 const mo=new MutationObserver(ms=>{for(const m of ms){const p=m.target.nodeType==1?m.target:m.target.parentElement;if(p&&p.matches('.talk p'))type(p)}});
 const watch=p=>mo.observe(p,{childList:true,characterData:true,subtree:true});
