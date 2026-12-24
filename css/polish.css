@@ -117,3 +117,18 @@ nav .dd a:before{left:20px;top:23px}
 .ob .dots{display:flex;gap:8px;justify-content:center;margin:6px 0 16px}.ob .dots i{width:8px;height:8px;rotate:45deg;background:#3b3f5c;transition:background-color .2s,scale .3s}.ob .dots i.on{background:var(--gold);scale:1.25}
 @media(prefers-reduced-motion:no-preference){.ob figure img,.ob figcaption span{animation:rise .35s var(--out) both}}
 .ob figure img{border-radius:0!important;aspect-ratio:16/9;object-fit:cover;clip-path:none!important;mask:none!important}
+
+/* 로그인 */
+.me{position:relative;margin-left:8px}.me>button{display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 14px;font-size:15px;max-width:180px}
+.me>button img{border-radius:50%;flex:none}.me>button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mm{position:absolute;right:0;top:calc(100% + 8px);z-index:40;min-width:220px;padding:16px;display:grid;gap:12px;background:linear-gradient(#171a2efa,#0d0e1afa);border:1px solid #6b6f95;box-shadow:0 18px 40px #000a}
+.mm[hidden]{display:none}.mm p{margin:0;color:var(--dim);font-size:14px;word-break:break-all}
+.out #v-roster>:not(.cap,h1,.talk,#gate){display:none}
+.out [data-save]{display:none}
+@media(max-width:620px){.me>button span{display:none}.me>button:not(:has(img)){padding:4px 10px}}
+
+.hows{grid-template-columns:repeat(4,1fr)}
+.hows span:before{content:attr(data-n)}
+.hows span[data-n="또는"]:before,.ob figcaption>b.alt{width:auto;padding:0 10px;border-radius:12px;background:#2a2d4a;border:1px solid #8f93b8;font-size:13px}
+.ob figcaption>b.alt{height:28px;margin-top:2px;box-shadow:none}
+@media(max-width:1000px){.hows{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.hows{grid-template-columns:1fr}}
