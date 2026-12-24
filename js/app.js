@@ -328,3 +328,11 @@ dispatchEvent(new Event('nb:ready'));
  document.addEventListener('click',hold,true);document.addEventListener('change',hold,true)})();
 // ---- 파티 시뮬레이터: 분석 칸 길이가 줄어도 페이지 길이는 줄이지 않는다(아래쪽에서 누를 때 화면이 끌려 올라가지 않게) ----
 (()=>{const t=document.querySelector('#v-build .two');if(!t||!window.ResizeObserver)return;let m=0;new ResizeObserver(()=>{const h=t.offsetHeight;if(h>m){m=h;t.style.minHeight=m+'px'}}).observe(t);addEventListener('hashchange',()=>{m=0;t.style.minHeight=''})})();
+
+// ---- 글꼴이 준비된 뒤에 화면을 보여 준다: 기본 글꼴로 먼저 그렸다가 웹 글꼴로 바뀌며 요소가 밀리는 순간을 없앤다 ----
+(()=>{const H=document.documentElement,done=()=>{if(!H.dataset.fl)H.dataset.fl=Math.round(performance.now());H.classList.remove('fl')},F=[['Noto Serif KR',[500,700,900]],['IBM Plex Sans KR',[400,500,700]],['Cinzel',[500,700]]];
+ const need=t=>document.fonts?Promise.all(F.flatMap(([f,ws])=>ws.map(w=>document.fonts.load(`${w} 16px "${f}"`,t).catch(()=>{})))):Promise.resolve();
+ const txt=()=>[...new Set((document.body.innerText||'').replace(/\s+/g,''))].join('').slice(0,4000);
+ requestAnimationFrame(()=>need(txt()).then(done,done));
+ // 다른 메뉴로 옮길 때 쓸 글자도 미리 받아 둔다
+ addEventListener('nb:view',()=>setTimeout(()=>need(txt()),0))})();
