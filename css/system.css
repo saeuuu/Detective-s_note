@@ -422,3 +422,4 @@ button.pri:disabled{opacity:.45;cursor:default;filter:grayscale(.6)!important}
 #fabp input:after{transition:opacity .15s,scale .2s cubic-bezier(.3,1.6,.5,1);scale:.4}#fabp input:checked:after{scale:1}
 #fabp .frst{all:unset;box-sizing:border-box;display:inline-block;margin-top:10px;font-size:12px!important;line-height:1.6;color:#8f93b8;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:0!important;padding:4px 0!important;border:0!important;background:none!important;border-radius:0!important;filter:none!important}
 #fabp .frst:hover,#fabp .frst:focus-visible{color:#d5d8ee}#fabp .frst[data-arm]{color:#ffb4a6}
+.mat.need .qn{white-space:nowrap;flex:none}.mat.need .mt>*{min-width:0}
