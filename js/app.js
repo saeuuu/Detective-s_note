@@ -279,8 +279,8 @@ window.claude?.use?.('sample').then(s=>{if(s){sample=s;const v=location.hash.sli
 // 다른 스크립트(스크린샷 인식)가 쓰는 창구
 window.NB={names:Object.keys(C),level:n=>st.own[n]||0,face,merge(o){let c=0;for(const n in o)if(C[n]){st.own[n]=Math.min(80,Math.max(1,o[n]|0||st.own[n]||1));c++}save();show();return c},count:()=>Object.keys(st.own).length,out:OUT};
 dispatchEvent(new Event('nb:ready'));
-}// ---- 탐정 초상: 여탐정과 남탐정을 번갈아 보여 줌 ----
-(()=>{const RX=/img\/([ad])([01])\.webp(\?.*)?$/,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;['a1','d1'].forEach(f=>{new Image().src=`img/${f}.webp`});let g=0;
- const sync=()=>document.querySelectorAll('img').forEach(i=>{const m=(i.getAttribute('src')||'').match(RX);if(m&&+m[2]!=g)i.setAttribute('src',`img/${m[1]}${g}.webp`)});
- setInterval(()=>{if(document.hidden)return;g^=1;const L=[...document.querySelectorAll('img')].filter(i=>RX.test(i.getAttribute('src')||''));if(calm){sync();return}L.forEach(i=>i.classList.add('duo-out'));setTimeout(()=>{sync();L.forEach(i=>i.classList.remove('duo-out'))},320)},5000);
+}// ---- 탐정 초상: 메뉴를 옮길 때마다 여탐정과 남탐정이 번갈아 나옴(화면 안에서는 고정) ----
+(()=>{const RX=/img\/([ad])([01])\.webp(\?.*)?$/;['a1','d1'].forEach(f=>{new Image().src=`img/${f}.webp`});let g=0,busy=0;
+ const sync=()=>{if(busy)return;busy=1;document.querySelectorAll('img').forEach(i=>{const m=(i.getAttribute('src')||'').match(RX);if(m&&+m[2]!=g)i.setAttribute('src',`img/${m[1]}${g}.webp`)});busy=0};
+ let v=location.hash.slice(1).split('/')[0];addEventListener('hashchange',()=>{const n=location.hash.slice(1).split('/')[0];if(n==v)return;v=n;g^=1;sync();setTimeout(sync,60)});
  new MutationObserver(()=>{if(g)sync()}).observe(document.body,{childList:true,subtree:true})})();
