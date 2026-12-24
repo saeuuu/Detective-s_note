@@ -357,3 +357,17 @@ button:not(.c):not(.lcard):not(:disabled):active,a.btn:active,.jump:active{trans
 .pe em{font:700 18px/1.4 var(--serif);font-style:normal;color:var(--gold);text-align:right;white-space:nowrap}.pe em small{display:block;font:400 12px/1.3 var(--sans,inherit);color:var(--dim,#a9acc9)}
 @media(max-width:900px){.pdo{grid-template-columns:1fr}.pcol{padding:var(--sp-4)}.pin{display:grid!important}.pin label{display:grid!important}.pin select{width:100%!important}}
 .pcol .pl li{align-items:start}.pcol .pl{display:grid;gap:var(--sp-2);list-style:none}
+/* 육성: 슬롯 편성기 */
+.simn{margin:0 0 var(--sp-5);padding:var(--sp-3) var(--sp-4);border-left:3px solid var(--gold);background:#ecd9a012;line-height:1.6;word-break:keep-all}
+.pse{grid-template-columns:minmax(200px,1fr) minmax(0,2fr)}
+.pss li button{all:unset;box-sizing:border-box;display:grid;gap:4px;justify-items:center;cursor:pointer;width:100%;min-height:0!important;padding:0!important;border:0!important;background:none!important;border-radius:0!important}
+.pss li button small{color:var(--dim,#a9acc9)}.pss li button:hover img{border-color:var(--down)}
+.pss .vac span{display:grid;place-items:center;align-content:center;gap:4px;width:100%;aspect-ratio:3/4;border:1px dashed #6c7094;color:var(--dim,#a9acc9)}.pss .vac i{font:400 28px/1 var(--serif);font-style:normal}
+.psx{grid-column:1/-1;display:grid;gap:var(--sp-3)}.psx h5{margin:0;font:700 15px/1.3 var(--serif);color:var(--gold);display:flex;gap:var(--sp-3);align-items:baseline}.psx h5 small{font:400 12px/1.3 var(--sans,inherit);color:var(--dim,#a9acc9)}
+.psg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:var(--sp-2)}
+.psg button{display:grid!important;justify-items:center;gap:3px;padding:var(--sp-2)!important;border:1px solid #3b3f5c!important;border-radius:0!important;background:#12131f99!important;min-height:0!important;color:var(--ink)}
+.psg img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 2px var(--e,#8f93b8);background:#23253b}.psg b{font:700 13px/1.3 var(--serif);word-break:keep-all;text-align:center}.psg small{font-size:11px;color:var(--dim,#a9acc9)}
+.psg button[aria-pressed=true]{border-color:var(--gold)!important;background:#ecd9a014!important}.psg button:disabled{opacity:.4}
+.psl button:disabled{opacity:.55;cursor:default}
+.pma{align-items:center}.pma .dim{font-size:13px}
+button.pri:disabled{opacity:.45;cursor:default;filter:grayscale(.6)!important}
