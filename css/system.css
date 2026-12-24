@@ -252,3 +252,8 @@ dialog#ud{width:min(720px,calc(100vw - 32px))}
 .ud .ulk{display:flex;flex-wrap:wrap;gap:var(--sp-3);margin-top:4px}
 .ud .ulk button{all:unset;cursor:pointer;font-size:13px;color:#c9cce6;text-decoration:underline;text-underline-offset:3px;min-height:0!important;padding:4px 0!important;border:0!important;background:none!important;border-radius:0!important;font-family:inherit!important}.ud .ulk button:hover,.ud .ulk button:focus-visible{color:var(--gold)}
 .ld h2 .lall{margin-left:auto;width:auto}
+/* 주 버튼: 훑고 지나가는 광택을 없애고 차분한 호버로 */
+.pri:not(.c):after,a.btn.pri:after{content:none!important}
+.pri:not(.c),a.btn.pri{transition:translate .18s ease,filter .18s ease!important}
+.pri:not(.c):hover,a.btn.pri:hover{filter:brightness(1.04)!important;translate:0 -2px}
+.pri:not(.c):active,a.btn.pri:active{filter:brightness(.96)!important;translate:0 0}
