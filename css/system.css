@@ -604,3 +604,11 @@ dialog#pk{width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 48px);pad
 .up2 .gd{flex:none;margin:0}
 .up2 button{flex:none}
 @media(max-width:720px){.up2{flex-wrap:wrap;padding:var(--sp-4)}.up2>div{flex-basis:calc(100% - 64px)}}
+
+/* 넣기 버튼과 제안 띠의 얼굴 초상 */
+.fix button.fb{display:inline-flex;align-items:center;gap:var(--sp-2);padding:var(--sp-1) var(--sp-4) var(--sp-1) var(--sp-1)}
+.fix button.fb img.f,.up2 .swp img.f{flex:none;width:32px;height:32px;border-radius:50%;object-fit:cover;border:1px solid var(--gold);background:#0d0f20;margin:0}
+.up2 .swp{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
+.up2 .swp em{font:400 14px/1 var(--sans,inherit);font-style:normal;color:#b9bcd6;margin-inline:var(--sp-1)}
+.up2 .swp em+img.f{border-color:var(--gold)}
+.up2 .swp img.f:first-child{border-color:#6c6d80;filter:grayscale(.6)}
