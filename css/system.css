@@ -93,3 +93,18 @@ button.lcard:not(.c):hover{translate:0 -4px;box-shadow:0 18px 36px #0009;border-
 }
 .lp img{object-position:50% 25%}
 @media(max-width:720px){header nav{flex:1 1 100%;min-width:0;max-width:calc(100% + var(--gutter)*2)}header .sub{flex:1 1 100%}}
+
+/* 업데이트 로그: 내 파티 영향 */
+.jump{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:var(--tap);padding:0 var(--sp-5);border:1px solid var(--gold);border-radius:0;background:#ecd9a014;color:var(--gold);font:600 var(--fs-sm)/1 inherit;cursor:pointer;transition:background .2s,translate .2s}
+.jump:hover{background:#ecd9a02e}.jump:active{translate:0 1px}.jump:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.jump i{font-style:normal;transition:translate .2s}.jump:hover i{translate:0 2px}.jump[data-pt]:hover i{translate:2px 0}
+.limp{scroll-margin-top:var(--sp-8);padding-top:var(--sp-6);border-top:1px solid var(--line-1);outline:0}
+.limp h2{display:flex;align-items:baseline;gap:var(--sp-3);flex-wrap:wrap;margin-bottom:var(--sp-4)}.limp h2 span{font:700 var(--fs-h2)/1.2 var(--serif)}.limp h2 small{font-size:var(--fs-sm)}
+.lim{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--sp-4)}
+.lim article{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-5);border:1px solid var(--line-1);background:#0b0f2a99}
+.lim article.on{border-color:var(--gold)}
+.lim header{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-3)}
+.lim .fs{display:flex;gap:var(--sp-2)}.lim .fs img{width:44px;height:44px}
+.lim ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-3)}.lim li{font-size:var(--fs-sm);line-height:1.55;word-break:keep-all}.lim li .tg{margin-right:var(--sp-2)}.lim li span{display:block;opacity:.8;margin-top:2px}
+.lim .jump{margin-top:auto;align-self:stretch}
+@media(max-width:720px){.lim{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:var(--sp-3);padding-bottom:var(--sp-3);margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);scroll-padding-inline:var(--gutter)}.lim article{flex:0 0 84%!important;scroll-snap-align:start}.lflt .jump{width:100%}}
+@media(max-width:720px){.limp{scroll-margin-top:132px}}
