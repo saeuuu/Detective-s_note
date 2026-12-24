@@ -79,7 +79,7 @@ nav a.top{transition:color .2s,background-color .25s,box-shadow .25s,transform .
 .sub a:hover:after,.sub a[aria-current]:after{scale:1 1}
 /* 공략 목록, 탭 */
 .gl>button{transition:translate .35s var(--spring),box-shadow .25s,border-color .25s}
-.tag,.gd,.st{transition:scale .35s var(--spring)}li:hover>.tag,.line:hover .gd{scale:1.08}
+.tag,.gd,.st{transition:scale .35s var(--spring)}
 .seal:not(.wait){transition:rotate .5s var(--spring),scale .5s var(--spring)}.head:hover .seal:not(.wait),.dh:hover .seal{rotate:-4deg;scale:1.05}
 .talk img{transition:scale .5s var(--spring)}.talk:hover img{scale:1.07}
 #toast{transition:opacity .25s,translate .45s var(--spring)}
