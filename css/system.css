@@ -108,3 +108,17 @@ button.lcard:not(.c):hover{translate:0 -4px;box-shadow:0 18px 36px #0009;border-
 .lim .jump{margin-top:auto;align-self:stretch}
 @media(max-width:720px){.lim{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:var(--sp-3);padding-bottom:var(--sp-3);margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);scroll-padding-inline:var(--gutter)}.lim article{flex:0 0 84%!important;scroll-snap-align:start}.lflt .jump{width:100%}}
 @media(max-width:720px){.limp{scroll-margin-top:132px}}
+
+/* 영향 방향: 색 + 기호를 함께 써서 색만으로 구분하지 않게 */
+:root{--up:#5fd6a4;--down:#ff8a7a;--eq:#a9acc9}
+.dr{display:inline-flex;align-items:center;gap:5px;font-style:normal;font-size:12px;line-height:1;padding:5px 9px;border:1px solid currentColor;margin-right:var(--sp-2)}.dr b{font-size:10px}
+.dr.vup,.lim li.vup .mk{color:var(--up)}.dr.vdown,.lim li.vdown .mk{color:var(--down)}.dr.veq,.lim li.veq .mk{color:var(--eq)}
+.dr.vup{background:#5fd6a41a}.dr.vdown{background:#ff8a7a1a}
+.lcard.vup{box-shadow:inset 3px 0 var(--up)}.lcard.vdown{box-shadow:inset 3px 0 var(--down)}
+.lkey{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-2);margin:0 0 var(--sp-5);font-size:var(--fs-sm)}.lkey span{margin-right:var(--sp-5);opacity:.8}
+.lim article{border-top-width:3px}.lim article.vup{border-color:var(--up)}.lim article.vdown{border-color:var(--down)}.lim article.mix{border-color:var(--gold)}.lim article.veq{border-color:var(--eq)}.lim article.off{opacity:.75}
+.lim header small{font-size:var(--fs-sm);opacity:.8}
+.bar{display:flex;gap:2px;height:26px}.bar i{display:grid;place-items:center;min-width:44px;font:700 12px/1 inherit;font-style:normal;color:#0b0c16}.bar .vup{background:var(--up)}.bar .vdown{background:var(--down)}.bar .veq{background:var(--eq)}.bar.none i{flex:1;background:none;border:1px dashed var(--line-1);color:var(--eq);font-weight:400}
+.lim li{display:grid;grid-template-columns:22px 1fr;gap:var(--sp-2);padding-left:var(--sp-3);border-left:3px solid var(--eq)}.lim li.vup{border-color:var(--up)}.lim li.vdown{border-color:var(--down)}
+.lim li .mk{font-size:12px;line-height:1.7}.lim li small{display:block;font-size:12px;opacity:.75;margin-top:2px}
+@media(max-width:720px){.lkey{flex-direction:column;align-items:flex-start}.lkey span{margin:0 0 var(--sp-2)}}
