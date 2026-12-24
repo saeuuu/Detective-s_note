@@ -126,7 +126,7 @@ function dex(){const l=Object.values(C).filter(c=>(!FL.st||c.st==FL.st)&&(!FL.e|
 function detail(n){const c=C[n],pr=BEST[n]?[BEST[n]]:Object.keys(BEST).filter(k=>BEST[k]==n),ds=D.filter(d=>d.m.includes(n)).sort((a,b)=>RK.indexOf(grade(a.m).g)-RK.indexOf(grade(b.m).g)||a.r-b.r).slice(0,4);
  $('dlg').innerHTML=`<div class="dt" style="--e:${E[c.e]}"><aside>${pic(n)}<div class="who">${star(n)}<h2>${n}</h2><p class="dim">${JOB[n]||''}</p><p class="chips"><span>${gl(c)} ${c.e}</span><span>${c.cl}</span><span>${c.role}</span></p><p class="pair"><small class="dim">잘 맞는 짝</small> ${pr.join(', ')||'전용 짝 없음'}</p><button class="pri" data-own1="${n}">${has(n)?'보유 해제':'보유로 표시'}</button></div></aside><div class="body"><button class="x" data-close aria-label="닫기">닫기 <i aria-hidden="true">✕</i></button>${OP[n]?`<section class="opx">${opHtml(n)}</section>`:''}<section><h3>육성 재료</h3><dl><dt>돌파</dt><dd>${mA(c)}</dd><dt>스킬</dt><dd>${mS(c)}</dd></dl></section><section><h3>추천 파티</h3>${ds.length?`<ul>${ds.map(d=>`<li><button data-use="${d.m}">${gd(grade(d.m).g)}<span>${d.m.join(', ')}</span></button></li>`).join('')}</ul><p class="dim"><small>누르면 파티 시뮬레이터에서 열립니다.</small></p>`:'<p class="dim">이 캐릭터가 들어간 추천 조합이 아직 없습니다.</p>'}</section></div></div>`;$('dlg').scrollTop=0;if(!$('dlg').open)$('dlg').showModal()}
 // ---- 공략 ----
-const GD=[['hotel','힐베르트 호텔','깨달음 파밍 · 주간 공적'],['lab','가상 실험','2파티 도전 · 수잔 획득'],['chal','챌린지','육성 재료 · 주간 보스'],['walk','도시 유람','일일 과제 · 명성'],['rank','위기 등급','레벨 상한 · 진급 시험'],['todo','할 일 점검','일일 · 주간']];
+const GD=[['hotel','힐베르트 호텔','깨달음 파밍 · 주간 공적'],['lab','가상 실험','2파티 도전 · 수잔 획득'],['chal','챌린지','육성 재료 · 주간 보스'],['walk','도시 유람','일일 과제 · 명성'],['rank','위기 등급','레벨 상한 · 진급 시험']];
 const BOOK=[['찬란한 세월','딜러용',[['탐정','모르그 거리 참사'],['신데렐라','신데렐라'],['코델리아','아첨과 진심']]],['속삭임과 비화','서포터·생존용',[['페시','다이아몬드 목걸이'],['그라티아','안녕, 기사의 시대'],['퍼소','죽은 자의 귀환'],['신시아 2세','일어나 보니 벌레'],['수잔','소년의 번뇌']]],['모던 에이지','전격 파티용',[['틴슬리','성기사의 노래'],['렉스','마견의 저주, 벼락의 일격'],['그림','말단 관리의 죽음'],['로른','피맺힌 원한']]]];
 const WK=[[500,'리액터 결정 20'],[1000,'〈만물 연구〉 확장편 5'],[1500,'리액터 결정 30'],[2000,'재연의 도금 책갈피 5'],[2500,'추리 탄환 1'],[3000,'이야기의 맥락 20']];
 const TD=[['d','도시 유람 상자 5개 열기 (발자취 100)'],['d','기력 240 쓰기'],['d','힐베르트 호텔 1회 (유람 발자취 80)'],['d','부동산 보상 받기'],['w','호텔 주간 공적 2,500 (추리 탄환)'],['w','호텔 주간 공적 3,000'],['w','사건 회고 보상 3회']];
@@ -294,6 +294,17 @@ window.claude?.use?.('sample').then(s=>{if(s){sample=s;const v=location.hash.sli
 // 다른 스크립트(스크린샷 인식)가 쓰는 창구
 window.NB={names:Object.keys(C),level:n=>st.own[n]||0,face,merge(o){let c=0;for(const n in o)if(C[n]){st.own[n]=Math.min(80,Math.max(1,o[n]|0||st.own[n]||1));c++}save();show();return c},count:()=>Object.keys(st.own).length,out:OUT};
 dispatchEvent(new Event('nb:ready'));
+// ---- 할 일 점검: 어느 화면에서나 여는 떠 있는 버튼 ----
+(()=>{const f=document.createElement('button');f.id='fab';f.type='button';f.setAttribute('aria-haspopup','dialog');f.setAttribute('aria-expanded','false');const P=document.createElement('section');P.id='fabp';P.hidden=true;P.setAttribute('role','dialog');P.setAttribute('aria-label','할 일 점검');document.body.append(P,f);
+ const left=k=>TD.filter(([t],i)=>t==k&&!GS.done[i]).length,tot=k=>TD.filter(([t])=>t==k).length;
+ const draw=()=>{const d=left('d'),w=left('w');f.innerHTML=`<i aria-hidden="true">✔</i><span>할 일</span>${d?`<b aria-label="오늘 남은 일 ${d}개">${d}</b>`:'<b class="done" aria-label="오늘 할 일 완료">완료</b>'}`;
+  const li=k=>TD.map(([t,x],i)=>t==k?`<li><label><input type="checkbox" data-ftd="${i}" ${GS.done[i]?'checked':''}><span>${x}</span></label></li>`:'').join(''),hd=(t,k)=>`<h4><span>${t}</span><small>${tot(k)-left(k)} / ${tot(k)}</small></h4><div class="fbar"><i style="width:${(tot(k)-left(k))/tot(k)*100}%"></i></div>`;
+  P.innerHTML=`<header><h3>할 일 점검</h3><button type="button" data-fx aria-label="닫기">닫기 <i aria-hidden="true">✕</i></button></header>${hd('오늘','d')}<ul>${li('d')}</ul>${hd('이번 주','w')}<ul>${li('w')}</ul><p>일일 항목은 매일 오전 5시, 주간 항목은 월요일에 지워집니다. 체크는 이 브라우저에 저장됩니다.</p>`};
+ const open=v=>{P.hidden=!v;f.setAttribute('aria-expanded',v);f.classList.toggle('on',v);if(v){draw();P.querySelector('input')?.focus()}};
+ f.onclick=()=>open(P.hidden);P.onclick=e=>{if(e.target.closest('[data-fx]')){open(false);f.focus()}};
+ P.onchange=e=>{const i=e.target.dataset.ftd;if(i===undefined)return;if(e.target.checked)GS.done[i]=1;else delete GS.done[i];gsave();draw();P.querySelector(`[data-ftd="${i}"]`)?.focus();if(location.hash.startsWith('#plan'))try{planOut()}catch{}};
+ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!P.hidden){open(false);f.focus()}});document.addEventListener('pointerdown',e=>{if(!P.hidden&&!e.target.closest('#fabp,#fab'))open(false)});
+ const route=()=>{if(location.hash=='#guide/todo'){history.replaceState(null,'','#guide/hotel');dispatchEvent(new HashChangeEvent('hashchange'));open(true)}f.hidden=location.hash=='#terms'};addEventListener('hashchange',route);draw();route()})();
 }// ---- 탐정 초상: 메뉴를 옮길 때마다 여탐정과 남탐정이 번갈아 나옴(화면 안에서는 고정) ----
 (()=>{const RX=/img\/([ad])([01])\.webp(\?.*)?$/;['a1','d1'].forEach(f=>{new Image().src=`img/${f}.webp`});let g=0,busy=0;
  const sync=()=>{if(busy)return;busy=1;document.querySelectorAll('img').forEach(i=>{const m=(i.getAttribute('src')||'').match(RX);if(m&&+m[2]!=g)i.setAttribute('src',`img/${m[1]}${g}.webp`)});busy=0};

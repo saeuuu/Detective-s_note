@@ -382,3 +382,23 @@ button.pri:disabled{opacity:.45;cursor:default;filter:grayscale(.6)!important}
 .psg .ord,.pss .ord{writing-mode:horizontal-tb}
 .pss .ord{top:6px;left:6px}
 .ord b{rotate:-45deg;font:700 13px/1 Cinzel,var(--serif)!important;color:#2a1e06;margin:0!important}
+/* 할 일 점검 FAB */
+#fab{position:fixed;right:24px;bottom:24px;z-index:35;display:inline-flex!important;align-items:center;gap:8px;min-height:52px!important;padding:0 18px 0 16px!important;border:1px solid var(--gold)!important;border-radius:999px!important;background:linear-gradient(#2a2748,#16172a)!important;color:#fff;font:700 15px/1 var(--serif)!important;box-shadow:0 10px 28px #000c,0 0 0 4px #0b0c1699}
+#fab>i{font-style:normal;color:var(--gold);font-size:16px}
+#fab>b{display:grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:var(--gold);color:#241a05;font:700 13px/1 var(--sans,inherit)}#fab>b.done{background:none;border:1px solid var(--up);color:var(--up);font-size:11px}
+#fab.on{background:linear-gradient(#3a3520,#1c1a24)!important}
+#fab[hidden]{display:none!important}
+#fabp{position:fixed;right:24px;bottom:88px;z-index:36;width:min(360px,calc(100vw - 32px));max-height:min(560px,calc(100dvh - 120px));overflow:auto;padding:var(--sp-5);border:1px solid var(--gold);background:#0d0f20f7;box-shadow:0 30px 80px #000d;display:grid;gap:var(--sp-2);animation:fabin .22s ease}
+#fabp[hidden]{display:none}
+@keyframes fabin{from{opacity:0;translate:0 12px}}
+#fabp header{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);margin-bottom:var(--sp-2)}#fabp h3{margin:0;font:700 20px/1.2 var(--serif)}
+#fabp header button{min-height:36px!important;font-size:13px!important;padding-inline:12px!important}#fabp header i{font-style:normal}
+#fabp h4{margin:var(--sp-3) 0 0;display:flex;justify-content:space-between;align-items:baseline;font:700 14px/1.3 var(--serif);color:var(--gold)}#fabp h4 small{font:400 12px/1 var(--sans,inherit);color:var(--dim,#a9acc9)}
+.fbar{height:3px;background:#2a2d47}.fbar i{display:block;height:100%;background:var(--gold);transition:width .3s ease}
+#fabp ul{list-style:none;margin:0;padding:0;display:grid}
+#fabp li+li{border-top:1px solid var(--line-1)}
+#fabp label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:var(--sp-3);align-items:start;padding:var(--sp-3) var(--sp-1);cursor:pointer;line-height:1.5;word-break:keep-all}
+#fabp input{margin:2px 0 0;width:20px;height:20px;accent-color:#ecd9a0}
+#fabp input:checked+span{color:var(--dim,#a9acc9);text-decoration:line-through}
+#fabp>p{margin:var(--sp-2) 0 0;font-size:12px;line-height:1.5;color:var(--dim,#a9acc9);word-break:keep-all}
+@media(max-width:720px){#fab{right:16px;bottom:16px;min-height:48px!important}#fab>span{display:none}#fabp{right:16px;bottom:76px}}
