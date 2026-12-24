@@ -660,3 +660,12 @@ dialog#pk{width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 48px);pad
 .dtop .head:hover .seal:not(.wait){rotate:none;scale:none}
 @media(max-width:720px){.dtop .seal{width:124px;height:124px}.dtop .seal .orn{inset:20px}.dtop .seal b{font-size:50px}.dtop .seal span{font-size:13px}.dtop .seal .rbn:before,.dtop .seal .rbn:after{width:30px;height:76px}.dtop .seal .rbn:before{left:-34px}.dtop .seal .rbn:after{left:4px}#dhead{min-height:232px}}
 @media(max-width:720px){#dhead{min-height:256px}.rs{display:grid;grid-template-columns:auto auto;justify-content:start}}
+
+/* 채운 아이콘에 맞춘 크기, 단서 카드 글자 키움 */
+.dtop .slot .c>.rb{width:36px;height:36px}.dtop .slot .c>.rb .ri{width:20px;height:20px}
+#pk .pool .c>.rb{width:26px;height:26px}#pk .pool .c>.rb .ri{width:15px;height:15px}
+.dtop .slot .c strong{font-size:21px}
+.dtop .slot .c small{font-size:15px}
+.dtop .slot .c.add span{font-size:19px}.dtop .slot .c.add small{font-size:15px}
+@media(max-width:720px){.dtop .slot .c strong{font-size:18px}.dtop .slot .c small{font-size:14px}}
+.rs li{white-space:nowrap}
