@@ -212,3 +212,32 @@ details.base>table td:last-child,details.base>table th:last-child{padding-right:
 @media(max-width:720px){details.base>table tr{display:flex!important;justify-content:space-between;align-items:baseline;gap:var(--sp-3)}details.base>table td{display:block!important;border:0!important;padding-block:var(--sp-3)!important}details.base>table td:last-child{flex:none;text-align:right}details.base>table tbody tr{border-bottom:1px solid var(--line-1)}}
 /* 항상 펼쳐 두는 칸: 접기 버튼 없음 */
 details.base.stay>summary{pointer-events:none;cursor:default;list-style:none}details.base.stay>summary:after{display:none!important}
+/* 업데이트: 공통 변경 블록과 상세 모달 */
+.lg{border:1px solid var(--line-2);border-left:3px solid var(--gold);background:var(--surface);padding:var(--sp-4) var(--sp-5);margin-bottom:var(--sp-5)}
+.lg h3,.lh{font:700 var(--fs-h3,18px)/1.3 var(--serif);margin:0 0 var(--sp-3);display:flex;align-items:baseline;gap:var(--sp-3);flex-wrap:wrap}
+.lg h3 small,.lh small{font:400 var(--fs-sm)/1.4 var(--sans,inherit);color:var(--dim,#a9acc9)}
+.lg ul{list-style:none;margin:0;padding:0;display:grid}
+.lg li+li{border-top:1px solid var(--line-1)}
+.lg li button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);width:100%;min-height:44px;padding:var(--sp-2) var(--sp-2);cursor:pointer;word-break:keep-all;line-height:1.5;transition:background-color .2s,color .2s}
+.lg li button i{flex:none;font-style:normal;color:var(--gold);transition:translate .2s}
+.lg li button:hover,.lg li button:focus-visible{background:#3d3aa633;color:#fff}.lg li button:hover i{translate:4px 0}
+.lg li button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.lcard .more{color:var(--gold)!important}.lcard .more i{font-style:normal;display:inline-block;transition:translate .2s}.lcard:hover .more i{translate:4px 0}
+dialog#ud{width:min(600px,calc(100vw - 32px));max-height:calc(100dvh - 48px);border:1px solid var(--cop,#8f93b8);background:#0d0f20;box-shadow:0 40px 120px -20px #000}
+.ud{position:relative;padding:var(--sp-6);display:grid;gap:var(--sp-2)}
+.ud .x{position:absolute;top:var(--sp-4);right:var(--sp-4)}
+.ud .uh{display:flex;gap:var(--sp-4);align-items:center;padding-right:88px}
+.ud .ufs{display:flex;flex:none}.ud .ufs img{width:72px;height:96px;object-fit:cover;border:1px solid var(--line-2);border-top:3px solid var(--e,var(--gold))}.ud .ufs img+img{margin-left:-12px}
+.ud .uw{margin:0;font-size:var(--fs-sm);color:var(--dim,#a9acc9)}.ud .ub{margin:var(--sp-2) 0}
+.ud h2{font:700 22px/1.35 var(--serif);margin:0;word-break:keep-all}.ud>h2{padding-right:88px}
+.ud .usk{margin:2px 0 0;color:var(--gold)}
+.ud h3{font:700 14px/1.4 var(--sans,inherit);color:var(--gold);margin:var(--sp-4) 0 0;letter-spacing:.02em}
+.ud p{margin:0;line-height:1.7;word-break:keep-all}
+.ud .uo{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-1)}.ud .uo.plain li{line-height:1.7}
+.ud .uo button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:var(--sp-2) var(--sp-3);border:1px solid var(--line-1);line-height:1.5;word-break:keep-all}.ud .uo button:hover,.ud .uo button:focus-visible{border-color:var(--gold);background:#3d3aa633}
+.ud .uf{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-5);padding-top:var(--sp-4);border-top:1px solid var(--line-1)}
+.ud .uf .btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}.ud .uf i{font-style:normal}
+@media(max-width:720px){.ud{padding:var(--sp-5) var(--sp-4)}.ud .uh{padding-right:0;padding-top:var(--sp-6)}.ud>h2{padding-right:0;padding-top:var(--sp-6)}.ud .uf .btn{flex:1 1 100%}.lg{padding:var(--sp-4)}}
+.lg li button,.ud .uo button{border-radius:0!important;box-shadow:none!important;font:inherit!important;min-height:44px!important;text-align:left!important;justify-content:space-between!important}
+.lg li button{border:0!important;background:none!important;padding:var(--sp-2)!important}.lg li button:hover,.lg li button:focus-visible{background:#3d3aa633!important}
+.ud .uo button{background:none!important;border:1px solid var(--line-1)!important;padding:var(--sp-2) var(--sp-3)!important}.ud .uo button:hover{border-color:var(--gold)!important}
