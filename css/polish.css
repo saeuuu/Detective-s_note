@@ -132,3 +132,11 @@ nav .dd a:before{left:20px;top:23px}
 .hows span[data-n="또는"]:before,.ob figcaption>b.alt{width:auto;padding:0 10px;border-radius:12px;background:#2a2d4a;border:1px solid #8f93b8;font-size:13px}
 .ob figcaption>b.alt{height:28px;margin-top:2px;box-shadow:none}
 @media(max-width:1000px){.hows{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.hows{grid-template-columns:1fr}}
+
+/* 재료 아이콘 */
+.mts{display:flex;flex-wrap:wrap;gap:8px}
+.mt{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px 4px 4px;border:1px solid #3b3f5c;background:linear-gradient(#1b1e36,#11121f);line-height:1.3;word-break:keep-all}
+.mt img{width:36px;height:36px;flex:none;background:radial-gradient(circle,#3a3d63,#15172a 70%);border:1px solid #6b6f95}
+.mt:not(:has(img)){padding-left:12px}
+.pl .mat{display:grid;gap:6px;margin-top:10px}.pl .mat>b{font:700 14px/1.2 var(--serif);color:var(--gold);margin-top:4px}
+.pl .mt img,.dt .mt img{border-radius:0!important;border:1px solid #6b6f95!important;box-shadow:none!important;width:36px!important;height:36px!important;object-fit:contain}
