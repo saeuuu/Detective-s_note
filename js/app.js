@@ -299,3 +299,7 @@ dispatchEvent(new Event('nb:ready'));
  const sync=()=>{if(busy)return;busy=1;document.querySelectorAll('img').forEach(i=>{const m=(i.getAttribute('src')||'').match(RX);if(m&&+m[2]!=g)i.setAttribute('src',`img/${m[1]}${g}.webp`)});busy=0};
  let v=location.hash.slice(1).split('/')[0];addEventListener('hashchange',()=>{const n=location.hash.slice(1).split('/')[0];if(n==v)return;v=n;g^=1;sync();setTimeout(sync,60)});
  new MutationObserver(()=>{if(g)sync()}).observe(document.body,{childList:true,subtree:true})})();
+// ---- 버튼이나 기능을 눌러도 화면 위치는 그대로 둔다 ----
+(()=>{const F=HTMLElement.prototype.focus;HTMLElement.prototype.focus=function(o){return F.call(this,{preventScroll:true,...(o||{})})};
+ const hold=e=>{const t=e.target.closest?.('main button,main [role=radio],main input,main select,main summary');if(!t||t.closest('#ljump'))return;const y=scrollY,h=location.hash,fix=()=>{if(location.hash==h&&Math.abs(scrollY-y)>1)scrollTo({top:y,behavior:'instant'})};requestAnimationFrame(fix);setTimeout(fix,60);setTimeout(fix,200)};
+ document.addEventListener('click',hold,true);document.addEventListener('change',hold,true)})();
