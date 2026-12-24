@@ -160,3 +160,9 @@ header button.hb:not(.c){padding:4px 8px}
 .op.sm li b{font-family:var(--serif)}
 .paper .op li:before{background:#2b2a55;box-shadow:0 0 0 2px #e9e4d4,0 0 0 3px #2b2a55}.paper .op li:not(:last-child):after{background:#2b2a5566}
 details.base{margin:12px 0;border:1px solid #3b3f5c;background:#0b0c1680}details.base>summary{cursor:pointer;padding:10px 14px;min-height:44px;display:flex;align-items:center;font-family:var(--serif);color:var(--dim)}details.base[open]>summary{color:var(--ink);border-bottom:1px solid #3b3f5c}details.base>:not(summary){margin:0 14px 10px}
+
+/* 캡처 방법 안내 */
+.how{margin-top:10px}.howin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:18px;align-items:start;padding:12px 0 4px}.howin img{width:100%;height:auto;border:1px solid #4a4e6e}
+.op li b{color:var(--gold)}
+.sl select{max-width:100%;min-height:44px;background:#0e0f19;color:var(--ink);border:1px solid var(--gold);padding:4px 8px;font:700 16px var(--serif)}
+@media(max-width:620px){.howin{grid-template-columns:minmax(0,1fr)}.howin img{max-width:260px}}
