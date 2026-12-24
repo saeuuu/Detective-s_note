@@ -708,3 +708,51 @@ dialog#pk{width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 48px);pad
 /* 같은 종이를 쓰는 문서 면(이용약관)도 질감을 공유한다 */
 .paper:not(.cb){background:var(--cb-tex) 0 0/320px 320px,linear-gradient(160deg,#e4e4ea,#c6c6ce)}
 @media(max-width:720px){.dtop .head .dsub{min-height:72px}}
+
+/* ===== 모바일 간격 점검 (720px 이하) ===== */
+@media(max-width:720px){
+ /* 겹친 액자 하나 걷어 내기: 바깥 틀은 여백만 두고 안쪽 카드가 폭을 쓴다 */
+ section[id^=v-]>.gp{padding:0;border:0;background:none;box-shadow:none;outline:0}
+ .hero .in{padding-inline:var(--gutter)}
+ /* 위기 등급: 일곱 칸은 숫자만 */
+ .prb button small{display:none}
+ .prb button{min-height:44px}
+ /* 기력 쓸 곳: 횟수와 기력을 글 아래 한 줄로 */
+ .pe li{grid-template-columns:28px minmax(0,1fr)}
+ .pe li em{grid-column:2;display:flex;align-items:baseline;gap:var(--sp-2);justify-self:start;text-align:left;margin-top:var(--sp-1)}
+ /* 다음 돌파 재료: 한 줄에 하나 */
+ .mat.need{padding:var(--sp-3)}
+ .mat.need .mt{display:flex;width:100%}
+ /* 업데이트 요약 숫자: 보상은 아랫줄 */
+ .ln{flex-wrap:wrap;border-left:0;row-gap:var(--sp-3)}
+ .ln>div{flex:1 1 0;min-width:0;padding:0 var(--sp-2)}
+ .ln>div:nth-child(4){flex:1 0 100%;grid-auto-flow:column;justify-content:start;gap:var(--sp-3);padding-top:var(--sp-3);border-top:1px solid var(--line-1)}
+ /* 주간 공적 표: 왼쪽에 목표와 보상, 오른쪽에 남은 판수 */
+ div:has(#gpr)+table thead{display:none}
+ div:has(#gpr)+table tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--sp-4);align-items:center;padding:var(--sp-3) 0}
+ div:has(#gpr)+table td{display:block;padding:0;border:0;text-align:left}
+ div:has(#gpr)+table td:nth-child(1){grid-area:1/1;font-weight:700}
+ div:has(#gpr)+table td:nth-child(2){grid-area:2/1}
+ div:has(#gpr)+table td:nth-child(3){grid-area:1/2/3/3}
+ #saved .band small{margin-left:var(--sp-2)}
+}
+#saved .band small{margin-left:var(--sp-2)}
+/* 두 줄로 놓이는 보드에서는 실이 사진을 가로질러 지나가므로 핀만 남긴다. 떠 있는 버튼은 요약 띠 위로 */
+@media(max-width:900px){#th path,#th line,#th polyline{display:none}body:has(#v-build:not([hidden])) #fab{bottom:calc(var(--sp-8) + var(--sp-4))}}
+@media(max-width:720px){#gp.gp{padding:0;border:0;background:none;box-shadow:none;outline:0}#gp.gp:after,#gp.gp:before{display:none}}
+@media(max-width:720px){
+ /* 보드 머리글: 제목·설명 옆에 인장, 역할 칩은 그 아래 전체 폭 */
+ .dtop .head{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--sp-3);row-gap:0;min-height:0;align-items:start}
+ .dtop .head>div:first-child{display:contents}
+ .dtop .head h2{grid-area:1/1}.dtop .head .dsub{grid-area:2/1}
+ .dtop .head .seal{grid-area:1/2/3/3;width:104px;height:104px}
+ .dtop .seal .orn{inset:16px}.dtop .seal b{font-size:42px}.dtop .seal span{font-size:12px}
+ .dtop .seal .rbn:before,.dtop .seal .rbn:after{width:26px;height:64px}.dtop .seal .rbn:before{left:-30px}.dtop .seal .rbn:after{left:4px}
+ .dtop .head .rs{grid-area:3/1/4/3;display:flex;flex-wrap:wrap;margin-top:var(--sp-4)}
+ /* 담긴 파티: 윗줄에 등급과 이름·얼굴, 아랫줄에 버튼 둘 */
+ .sv li{grid-template-columns:auto minmax(0,1fr);row-gap:var(--sp-2);padding:var(--sp-3)}
+ .sv li .nm{grid-column:2}
+ .sv li .nm b{white-space:nowrap}
+ .sv li .go{grid-column:1/3;grid-row:2;justify-self:start}
+ .sv li>button:last-child{grid-column:2;grid-row:2;justify-self:end;width:auto}
+}
