@@ -431,3 +431,6 @@ section:not([hidden])>*{animation:none}
 
 /* 파티 시뮬레이터: 빈자리와 채운 자리의 높이를 같게 해서 캐릭터를 넣고 뺄 때 아래 내용이 밀리지 않게 */
 #slots .slot{min-height:291px}
+
+/* 슬롯끼리 캐릭터가 겹친 예전 저장분 경고 */
+.pduo.warn{padding:var(--sp-3) var(--sp-4);border-left:3px solid #e0705c;background:#e0705c14}.pduo.warn b{color:#f0a090}
