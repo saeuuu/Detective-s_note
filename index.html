@@ -6,9 +6,9 @@
 <link rel="icon" href="img/ui/flower.webp" type="image/webp">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&family=Cinzel:wght@500;700&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="css/site.css?v=1798147137">
-<link rel="stylesheet" href="css/fx.css?v=1798147137">
-<link rel="stylesheet" href="css/polish.css?v=1798147137"><link rel="stylesheet" href="css/system.css?v=1798147137">
+<link rel="stylesheet" href="css/site.css?v=1798147346">
+<link rel="stylesheet" href="css/fx.css?v=1798147346">
+<link rel="stylesheet" href="css/polish.css?v=1798147346"><link rel="stylesheet" href="css/system.css?v=1798147346">
 </head><body>
 <header><div class="wrap"><b><a href="#home">탐정의 육성 수첩</a></b><nav aria-label="주 메뉴"><div class="mn"><a class="top solo" href="#plan" data-g="plan roster">육성</a></div><div class="mn"><a class="top solo" href="#dex" data-g="dex">도감</a></div><div class="mn"><a class="top" href="#guide" data-g="guide">공략</a><div class="dd"><a href="#guide/hotel"><b>힐베르트 호텔</b><small>깨달음 파밍, 주간 공적</small></a><a href="#guide/lab"><b>가상 실험</b><small>2파티 도전</small></a><a href="#guide/chal"><b>챌린지</b><small>육성 재료, 주간 보스</small></a><a href="#guide/walk"><b>도시 유람</b><small>일일 과제, 명성</small></a><a href="#guide/rank"><b>위기 등급</b><small>레벨 상한, 진급 시험</small></a></div></div><div class="mn"><a class="top solo" href="#log" data-g="log">업데이트</a></div><div class="mn"><a class="top solo" href="#build" data-g="build">파티 시뮬레이터</a></div></nav><button class="hb" id="hb" type="button">사용법</button><div class="me" id="me" hidden><button type="button" id="lg" aria-haspopup="true"></button><div class="mm" id="mm" hidden><p id="mn"></p><button type="button" id="lo">로그아웃</button></div></div><div class="sub" id="sub" hidden></div></div></header>
 <main class="wrap">
@@ -18,7 +18,7 @@
 <section id="v-build" hidden><p class="cap" aria-hidden="true">Party Simulator</p><h1>파티 시뮬레이터</h1><div class="talk"><img src="img/a0.webp" alt="" width="115" height="115"><p id="bsay"></p></div><p class="simn">보유 여부와 상관없이 어떤 조합이든 넣어 보고 등급과 부족한 역할을 확인하는 곳입니다. 실제로 굴리는 파티는 <a href="#plan">육성의 파티 슬롯</a>에서 편성합니다.</p>
 <div class="two"><div><div class="board" id="board"><div class="four" id="slots"></div><svg id="th" aria-hidden="true"></svg></div>
 <div class="row" style="margin-top:12px"><button id="undo">되돌리기</button><button id="clear">모두 비우기</button><label class="row" style="min-height:44px"><input type="checkbox" id="all" style="width:20px;height:20px"> 미보유도 보기</label></div>
-<div class="pool" id="pool"></div><div class="bins" id="bins" aria-live="polite"></div><div id="saved"></div><div id="mini" aria-hidden="true"></div></div>
+<div class="pool" id="pool"></div><div id="saved"></div><div id="mini" aria-hidden="true"></div></div>
 <div class="paper" aria-live="polite" id="an"></div></div></section>
 <section id="v-roster" hidden><p class="cap" aria-hidden="true">My Roster</p><h1>내 명단</h1><div class="talk"><img src="img/a0.webp" alt="" width="115" height="115"><p id="rsay"></p></div><div id="gate"></div><div id="scanhome"><div class="scan" id="scan"><h2 class="scanh">먼저 내 캐릭터를 불러옵니다</h2><label class="sz" id="sz"><input type="file" id="sf" accept="image/*" multiple><span class="si" aria-hidden="true"></span><b>스크린샷으로 불러오기</b><span>게임의 캐릭터 목록 화면을 캡처해 끌어다 놓거나, 눌러서 고르거나, 붙여 넣으세요. 목록이 길면 스크롤해 여러 장을 넣습니다.</span><small>이미지는 이 브라우저 안에서만 읽고 어디에도 올리지 않습니다.</small></label><details class="base how"><summary>캐릭터 목록 화면 여는 방법</summary><ol class="hows"><li><img src="img/how1.webp" alt="게임 화면 오른쪽 위 퀵 메뉴. Alt와 T 아이콘이 강조되어 있음" width="800" height="450" loading="lazy"><span data-n="1"><b>Alt</b>로 퀵 메뉴를 열고 <b>T</b>를 누릅니다.</span></li><li><img src="img/how1b.webp" alt="Esc 메뉴 화면. 파트너 버튼이 강조되어 있음" width="800" height="450" loading="lazy"><span data-n="또는"><b>Esc</b>로 메뉴를 열고 <b>파트너</b>를 눌러도 됩니다.</span></li><li><img src="img/how2.webp" alt="파트너 화면 오른쪽 아래의 빠른 편성 버튼이 강조되어 있음" width="800" height="450" loading="lazy"><span data-n="2">파트너 화면 오른쪽 아래 <b>빠른 편성</b>을 누릅니다.</span></li><li><img src="img/how3.webp" alt="화면 왼쪽에 초상과 레벨이 네 칸씩 나열된 캐릭터 목록이 강조되어 있음" width="800" height="450" loading="lazy"><span data-n="3">왼쪽에 <b>캐릭터 목록</b>이 나오면 화면 전체를 캡처합니다.</span></li></ol></details><div id="sres" aria-live="polite"></div></div>
 </div><div id="grow"></div><p class="dim rnote">아래에서 직접 고칠 수도 있습니다. 내용은 이 기기의 브라우저에만 저장됩니다.</p><p id="rmsg" role="status"></p><div class="kpi" id="kpi"></div><div class="ros" id="ros"></div></section>
@@ -40,10 +40,10 @@
 <h2>로그인</h2><p>구글 계정 로그인은 <a href="https://firebase.google.com/docs/auth">Firebase Authentication</a>(SDK는 Apache-2.0)으로 처리합니다. 사용자를 구별하는 용도로만 쓰며, 로그인하면 Google이 계정 식별값과 이름, 이메일, 프로필 사진을 Firebase 인증 기록에 남깁니다. 이 사이트는 그 밖의 정보를 서버에 저장하지 않고, 명단과 파티는 계정별로 나뉘어 사용자의 브라우저에만 저장됩니다. 그래서 다른 기기에서는 같은 계정으로 로그인해도 명단을 다시 불러와야 합니다.</p><h2>저장하는 정보</h2><p>보유 캐릭터, 레벨, 편성, 공략의 체크 내용, 안내를 본 기록, 직접 고른 이미지는 사용자의 브라우저에만 저장합니다. 브라우저 데이터를 지우면 함께 사라집니다.</p>
 <h2>권리자 요청</h2><p>권리자가 수정이나 삭제를 요청하면 확인 후 반영합니다.<br>운영자 연락처: ____________ (공개 전에 기입)</p></div></section>
 </main><div id="toast" role="status"></div><dialog id="ob" aria-labelledby="obt"></dialog><dialog id="dlg" aria-label="캐릭터 상세"></dialog><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></svg><footer><div class="wrap"><p>실버 팰리스 비공식 팬 사이트</p><a href="#terms">이용약관·출처</a></div></footer>
-<script src="js/config.js?v=1798147137"></script>
-<script src="js/app.js?v=1798147137"></script>
-<script src="js/fx.js?v=1798147137"></script>
-<script src="js/scan.js?v=1798147137"></script>
-<script src="js/help.js?v=1798147137"></script>
-<script src="vendor/firebase-auth.js?v=1798147137"></script>
-<script src="js/auth.js?v=1798147137"></script></body></html>
+<script src="js/config.js?v=1798147346"></script>
+<script src="js/app.js?v=1798147346"></script>
+<script src="js/fx.js?v=1798147346"></script>
+<script src="js/scan.js?v=1798147346"></script>
+<script src="js/help.js?v=1798147346"></script>
+<script src="vendor/firebase-auth.js?v=1798147346"></script>
+<script src="js/auth.js?v=1798147346"></script></body></html>

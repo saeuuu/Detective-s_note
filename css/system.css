@@ -489,7 +489,16 @@ main{padding-block:var(--sp-6) var(--sp-8)}
 @media(min-width:981px){header nav{flex-wrap:nowrap}header nav a.top,header .hb,.me>button{white-space:nowrap}}
 @media(min-width:981px) and (max-width:1240px){header nav a.top{padding-inline:var(--sp-3);min-width:0}header nav{gap:var(--sp-1)}header .wrap>b{font-size:22px}header .wrap>b a:before{width:32px!important;height:32px!important}header .wrap{column-gap:var(--sp-3)}}
 
-/* 파티 시뮬레이터의 인사이트: 판과 분석 아래 전체 폭. 채우기 전에도 자리를 잡아 두어 화면이 밀리지 않게 */
-.bins{margin-top:var(--sp-6);min-height:236px}.bins .band{margin-top:0}.pins.slim{grid-template-columns:1fr 1fr}
-.bin0{margin:0;padding:var(--sp-5);border:1px dashed var(--line-2);color:var(--dim);line-height:1.6;word-break:keep-all}.bin0 b{color:var(--gold);margin-left:var(--sp-2);white-space:nowrap}
-@media(max-width:900px){.pins.slim{grid-template-columns:1fr}}
+/* 파티 시뮬레이터 분석지: 등급 → 난이도 → 역할 구성 → 교대 순서 → 참고 순서로 읽힌다 */
+#an .ph{margin:var(--sp-5) 0 var(--sp-2);padding-bottom:var(--sp-1);border-bottom:2px solid #2a2c44;font:700 13px/1.4 var(--serif);letter-spacing:.08em;color:#2a2c44}
+#an .ph+.chk{margin-top:0}#an .ph+.chk>li:first-child{border-top:0}
+.pd{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4)}
+.pd>div{display:grid;gap:var(--sp-1);align-content:start;min-width:0}
+.pd h5{margin:0;font:700 15px/1.4 var(--serif);color:#1c1d2e}
+.pd .pdv{display:flex;align-items:center;gap:var(--sp-2);margin:0}
+.pd .pdv em{font:700 18px/1.2 var(--serif);font-style:normal;color:#1c1d2e}
+.pd p{margin:0;font-size:14px;line-height:1.6;color:#3a3c52;word-break:keep-all}
+.pd .pip b{width:18px;height:8px;background:#b4b5c2}
+.pd .pip.l0 b:nth-child(1){background:#2e7d5b}.pd .pip.l1 b:nth-child(-n+2){background:#a8782a}.pd .pip.l2 b{background:#b5432f}
+.pd.idle p,.pd.idle em{color:#6c6d80}
+@media(max-width:520px){.pd{grid-template-columns:1fr}}
