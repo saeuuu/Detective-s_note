@@ -212,3 +212,5 @@ details.base>table td:last-child,details.base>table th:last-child{padding-right:
 @media(max-width:720px){details.base>table tr{display:flex!important;justify-content:space-between;align-items:baseline;gap:var(--sp-3)}details.base>table td{display:block!important;border:0!important;padding-block:var(--sp-3)!important}details.base>table td:last-child{flex:none;text-align:right}details.base>table tbody tr{border-bottom:1px solid var(--line-1)}}
 /* 탐정 초상 교차 */
 img[src*="img/a0."],img[src*="img/a1."],img[src*="img/d0."],img[src*="img/d1."]{transition:opacity .32s ease}img.duo-out{opacity:0!important}
+/* 항상 펼쳐 두는 칸: 접기 버튼 없음 */
+details.base.stay>summary{pointer-events:none;cursor:default;list-style:none}details.base.stay>summary:after{display:none!important}
