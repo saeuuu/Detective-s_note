@@ -69,7 +69,7 @@ header b a{text-decoration:none}
 .seal.wait{border-style:dashed;outline:0;--k:#6d5d3c;filter:none;font-size:14px;line-height:1.4}
 .seal.hit{animation:hit .42s cubic-bezier(.5,0,.9,.4) both}.paper.hit{animation:jolt .3s .4s}
 @keyframes hit{0%{transform:rotate(9deg) scale(2.6);opacity:0}70%{opacity:1}100%{transform:rotate(-11deg) scale(1)}}@keyframes jolt{25%{transform:translate(-3px,3px)}60%{transform:translate(2px,-1px)}}
-@media(prefers-reduced-motion:reduce){.seal.hit,.paper.hit{animation:none}}
+@media(max-width:0px){.seal.hit,.paper.hit{animation:none}}
 .gd{display:inline-grid;place-items:center;min-width:44px;height:44px;margin-right:10px;border:2px solid;border-radius:50%;font:900 22px/1 var(--serif);vertical-align:middle}.gd.S{background:#e9c46a;color:#241a05;border-color:#e9c46a}.gd.A{background:#b9d9c5;color:#0f2e1e;border-color:#b9d9c5}.gd.B{color:#b9c7ff}.gd.C{color:#a6abc4}.gd.D{color:#ff9aa9}
 .up1{border:1px dashed #6d5d3c;padding:10px 14px;margin:10px 0}
 /* 도감 */
@@ -97,7 +97,7 @@ button,a.btn{transition:background .15s,border-color .15s,transform .1s}button:a
 .slot.drop .c{animation:drop .32s cubic-bezier(.2,.9,.3,1.2)}@keyframes drop{from{transform:translateY(-22px) rotate(-2deg);opacity:0}}
 section:not([hidden])>*{animation:in .35s both}section:not([hidden])>:nth-child(2){animation-delay:.05s}section:not([hidden])>:nth-child(n+3){animation-delay:.1s}@keyframes in{from{opacity:0;transform:translateY(8px)}}
 .hero h1{max-width:13em}
-@media(prefers-reduced-motion:reduce){*,:before,:after{animation:none!important;transition:none!important}}
+@media(max-width:0px){*,:before,:after{animation:none!important;transition:none!important}}
 @media(max-width:900px){.line{grid-template-columns:auto minmax(0,1fr)}.line .ex,.line .row{grid-column:1/-1}.dh{flex-wrap:wrap}.dh>div:nth-child(2){flex:1 1 60%}}
 @media(max-width:620px){header .wrap{gap:0 14px}nav{width:100%;flex-wrap:nowrap;justify-content:space-between}nav a{padding:10px 4px;font-size:15px}nav a[href="#terms"]{display:none}nav a[aria-current]:after{left:0;right:0}.line ul{gap:6px;justify-content:space-between}.line li{width:auto;flex:1}.line img.f{width:46px;height:46px}.grow ul{grid-template-columns:repeat(2,minmax(0,1fr))}.talk p{font-size:16px}}
 /* 앤티크 디테일 */

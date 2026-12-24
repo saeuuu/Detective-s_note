@@ -147,7 +147,7 @@ button.lcard:not(.c):hover{translate:0 -4px;box-shadow:0 18px 36px #0009;border-
 .tl figure{margin:0;padding:var(--sp-2);border:1px solid var(--cop);background:#07080f;box-shadow:0 24px 60px -24px #000c}
 .tl figure img{display:block;width:100%;height:auto;max-height:520px;object-fit:cover;object-position:top;border-radius:0}
 .tle{display:flex;justify-content:center;margin-top:var(--sp-8)}
-@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.tl figure{animation:tlin linear both;animation-timeline:view();animation-range:entry 0% cover 28%}.tl .tx{animation:tlin linear both;animation-timeline:view();animation-range:entry 10% cover 32%}}}
+@supports (animation-timeline:view()){@media(min-width:0px){.tl figure{animation:tlin linear both;animation-timeline:view();animation-range:entry 0% cover 28%}.tl .tx{animation:tlin linear both;animation-timeline:view();animation-range:entry 10% cover 32%}}}
 @keyframes tlin{from{opacity:0;translate:0 36px}}
 @media(max-width:820px){.tl ol:before{left:6px}.tl li,.tl li:nth-child(even){grid-template-columns:minmax(0,1fr);gap:var(--sp-4);padding-left:var(--sp-6)}.tl li:nth-child(even) .tx{order:0}.tl li:before{left:6px;top:8px;translate:-50% 0}.tl ol{gap:var(--sp-8)}.tl figure img{max-height:360px}.tl .jump{width:100%}}
 

@@ -41,7 +41,7 @@ header .wrap{padding-top:18px}
 @keyframes ken{from{transform:scale(1.07)}}
 @keyframes vout{to{opacity:0;transform:translateX(-18px)}}
 @keyframes vin{from{opacity:0;transform:translateX(18px)}}
-@media(prefers-reduced-motion:no-preference){
+@media(min-width:0px){
 html{scroll-behavior:smooth}
 ::view-transition-old(root){animation:vout .16s ease-in both}
 ::view-transition-new(root){animation:vin .26s cubic-bezier(.2,.8,.2,1) both}
@@ -127,7 +127,7 @@ header button.hb:not(.c){min-height:40px;padding:4px 2px;font-size:15px}
 .ob li{counter-increment:s;position:relative;padding:2px 0 10px 44px;border-bottom:1px solid #2c2f47;min-height:34px}
 .ob li:before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#5753d6;box-shadow:0 0 0 2px #12131f,0 0 0 3px #8f8be8;color:var(--iv);font:700 15px/1 Cinzel,var(--serif)}
 .ob li b{color:var(--gold);font-weight:700}
-@media(prefers-reduced-motion:no-preference){#ob[open] li{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}#ob[open] li:nth-child(1){animation-delay:.12s}#ob[open] li:nth-child(2){animation-delay:.2s}#ob[open] li:nth-child(3){animation-delay:.28s}#ob[open] li:nth-child(4){animation-delay:.36s}}
+@media(min-width:0px){#ob[open] li{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}#ob[open] li:nth-child(1){animation-delay:.12s}#ob[open] li:nth-child(2){animation-delay:.2s}#ob[open] li:nth-child(3){animation-delay:.28s}#ob[open] li:nth-child(4){animation-delay:.36s}}
 @media(max-width:620px){.ob{padding:20px 18px 16px}.ob h2{font-size:24px}}
 .gl button:not(.c):not(.pri){justify-content:start}
 @media(max-width:900px){.gl button:not(.c):not(.pri){justify-content:center}}
@@ -149,7 +149,7 @@ header button.hb:not(.c){padding:4px 8px}
 .pl li.on small:not(.dim):not(.mat){color:var(--gold)}
 .pl .st{position:static;display:inline-block;margin-right:6px;vertical-align:2px}
 .pl .gd{vertical-align:middle;margin-right:4px}
-@media(prefers-reduced-motion:no-preference){.pl .bar i{transition:width .5s cubic-bezier(.2,.8,.2,1)}}
+@media(min-width:0px){.pl .bar i{transition:width .5s cubic-bezier(.2,.8,.2,1)}}
 @media(max-width:620px){.pl li{grid-template-columns:44px minmax(0,1fr)}.pl img{width:44px;height:44px}.pl li>button{grid-column:1/-1;justify-self:start}#pout thead{display:none}#pout tr{display:grid;padding:10px 0;border-bottom:1px solid #3b3f5c}#pout td{border:0;padding:2px 0;text-align:left!important;white-space:normal!important}}
 
 /* 운용법 단계와 접는 기본 정보 */

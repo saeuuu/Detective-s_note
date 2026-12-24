@@ -1,6 +1,6 @@
 // 화면 전환, 등장, 기울임 같은 움직임. 내용에는 손대지 않는다.
 (()=>{
-const calm=matchMedia('(prefers-reduced-motion:reduce)'),hover=matchMedia('(hover:hover)');
+const calm=matchMedia('(max-width:0px)'),hover=matchMedia('(hover:hover)');
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 
 // 헤더: 스크롤하면 유리판처럼
