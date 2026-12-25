@@ -22,9 +22,17 @@ if(!calm.matches&&'IntersectionObserver' in window){const io=new IntersectionObs
 
 // 탐정 대사: 한 글자씩
 const typing=new WeakMap(),typed=new WeakMap();
-const type=p=>{const full=p.textContent;if(calm.matches||!full||typing.get(p)===full||typed.get(p)===full)return;typing.set(p,full);typed.set(p,full);p.setAttribute('aria-label',full);p.classList.add('typing');let i=0;
- const tick=()=>{if(typing.get(p)!==full)return;i+=2;p.textContent=full.slice(0,i);mo.takeRecords();if(i<full.length)setTimeout(tick,22);else{p.classList.remove('typing');typing.delete(p)}};tick()};
-const mo=new MutationObserver(ms=>{for(const m of ms){const p=m.target.nodeType==1?m.target:m.target.parentElement;if(p&&p.matches('.talk p'))type(p)}});
+// 글자 수는 지난 시간으로 계산한다. 타이머가 늦거나 끊겨도 마지막에 전체 문장을 반드시 채운다.
+const type=p=>{const now=p.textContent,cur=typing.get(p);
+ if(cur&&(now===cur.full||cur.full.startsWith(now)))return;            // 내가 찍는 중인 글자
+ if(calm.matches||!now){if(cur){clearTimeout(cur.end);typing.delete(p);p.classList.remove('typing')}return}
+ if(!cur&&typed.get(p)===now)return;                                   // 같은 문장은 다시 찍지 않는다
+ if(cur)clearTimeout(cur.end);
+ const full=now,t0=performance.now(),job={full,end:0};typing.set(p,job);typed.set(p,full);p.setAttribute('aria-label',full);p.classList.add('typing');
+ const done=()=>{if(typing.get(p)!==job)return;clearTimeout(job.end);typing.delete(p);p.classList.remove('typing');if(p.textContent!==full)p.textContent=full};
+ const tick=()=>{if(typing.get(p)!==job)return;const n=Math.min(full.length,2+Math.floor((performance.now()-t0)/11));if(n>=full.length)return done();const part=full.slice(0,n);if(p.textContent!==part)p.textContent=part;setTimeout(tick,22)};
+ job.end=setTimeout(done,full.length*11+600);tick()};
+const mo=new MutationObserver(ms=>{const seen=new Set;for(const m of ms){const p=m.target.nodeType==1?m.target:m.target.parentElement;if(p&&p.matches('.talk p')&&!seen.has(p)){seen.add(p);type(p)}}});
 const watch=p=>mo.observe(p,{childList:true,characterData:true,subtree:true});
 $$('.talk p').forEach(watch);
 
