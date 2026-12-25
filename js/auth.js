@@ -14,10 +14,10 @@ const SK=['notebook-v1','notebook-plan','notebook-guide'],DOC=id=>`https://fires
  pack=id=>{const o={};for(const k of SK){const v=localStorage.getItem(k+':'+id);if(v!=null)o[k]=v}return o},
  filled=o=>{try{const d=JSON.parse(o['notebook-v1']||'{}');return Object.keys(d.own||{}).length>0||(d.saved||[]).length>0}catch{return false}},
  lt=id=>+localStorage.getItem('notebook-sync:'+id)||0;
-let U=null,tm=0,pulled=0;
+let U=null,tm=0,pulled=0;const stat=r=>{const e=$('ms');if(!e)return;const d=new Date,h=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');e.textContent=r===true||r&&(r.ok||r.status==404)?`기기 간 동기화 켜짐 · ${h} 확인`:r&&r.status==403?'동기화 안 됨: 서버 권한 규칙이 막고 있습니다':'동기화 안 됨: 서버에 연결하지 못했습니다'};
 const push=async()=>{clearTimeout(tm);if(!U)return;const id=U.uid,o=pack(id),t=lt(id);if(!t||!filled(o)&&t<2)return;
- try{const tok=await U.getIdToken();await fetch(DOC(id),{method:'PATCH',keepalive:true,headers:{Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify({fields:{d:{stringValue:JSON.stringify(o)},t:{integerValue:String(t)}}})})}catch{}};
-const pull=async()=>{if(!U)return;pulled=Date.now();const id=U.uid;try{const tok=await U.getIdToken(),r=await fetch(DOC(id),{headers:{Authorization:'Bearer '+tok}});
+ try{const tok=await U.getIdToken();stat(await fetch(DOC(id),{method:'PATCH',keepalive:true,headers:{Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify({fields:{d:{stringValue:JSON.stringify(o)},t:{integerValue:String(t)}}})}))}catch{stat(null)}};
+const pull=async()=>{if(!U)return;pulled=Date.now();const id=U.uid;try{const tok=await U.getIdToken(),r=await fetch(DOC(id),{headers:{Authorization:'Bearer '+tok}});stat(r);
   const L=lt(id)||(filled(pack(id))?1:0);
   if(r.status==404){if(L){if(L<2)put('notebook-sync:'+id,Date.now());push()}return}
   if(!r.ok)return;const j=await r.json(),rt=+(j.fields?.t?.integerValue||0);let o={};try{o=JSON.parse(j.fields.d.stringValue)}catch{}

@@ -756,3 +756,4 @@ dialog#pk{width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 48px);pad
  .sv li .go{grid-column:1/3;grid-row:2;justify-self:start}
  .sv li>button:last-child{grid-column:2;grid-row:2;justify-self:end;width:auto}
 }
+#ms{margin:var(--sp-1) 0 var(--sp-3);font-size:13px;line-height:1.5}#ms:empty{display:none}
